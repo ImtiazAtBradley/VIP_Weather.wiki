@@ -4,6 +4,8 @@
 
 Since the first prototype release of the weather station on March 1st, 2024, it's been noted by members of the weather station project that the range is near pitiful. A test was performed on 2024-03-04, which found that walking around the fourth floor, the WiFi signal from the ESP32 was recognizable all throughout the fourth floor, showing a low of `~89db` at some points. 
 
+In this wiki, I want to answer, using some RF calculations why this may be the case. 
+
 # Range in Math
 
 There are ways to calculate this kind of thing, making lots of assumptions. You can find more information [here](https://www.electronicdesign.com/technologies/communications/article/21796484/understanding-wireless-range-calculations), written by people far smarter than myself. 
@@ -74,6 +76,8 @@ Our estimate is approximately: `198 meters` or `roughly 650 feet`. This matches 
 Antenna polarization -> Our antenna probably isn't a [isotropic radiator](https://en.wikipedia.org/wiki/Isotropic_radiator) which means that the signal strength is going to change based on the side of the antenna you're facing. 
 
 More walls -> The **fade margin** accounts poorly for obstacles, this number may be too high, or too low and is causing an inaccurate estimation.
+
+Elevation -> Since most of the power of the antenna is radiated horizontally, lowering your elevation relative to it is going to significantly decrease your signal strength. (Walk a couple steps down the stairs and see how fast you lose signal)
 
 
 
