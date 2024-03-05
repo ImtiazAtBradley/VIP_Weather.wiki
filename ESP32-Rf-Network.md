@@ -75,7 +75,14 @@ Our estimate is approximately: `198 meters` or `roughly 650 feet`. This matches 
 
 Antenna polarization -> Our antenna probably isn't a [isotropic radiator](https://en.wikipedia.org/wiki/Isotropic_radiator) which means that the signal strength is going to change based on the side of the antenna you're facing. 
 
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/52461bd4-4dad-495c-be16-d335af984c27)
+> [source](https://www.google.com/url?sa=i&url=https%3A%2F%2Fblogs.getcertifiedgetahead.com%2Fwireless-antenna%2F&psig=AOvVaw3EV-dKcspVmDc5e7fCfE_I&ust=1709751713230000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCLCQtc_n3YQDFQAAAAAdAAAAABAI)
+
+
 More walls -> The **fade margin** accounts poorly for obstacles, this number may be too high, or too low and is causing an inaccurate estimation.
+
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/90a2901e-44d8-4722-8d36-201768c3fbd3)
+> [source](https://www.google.com/url?sa=i&url=https%3A%2F%2Fluvatfirstbyte.wordpress.com%2F2018%2F11%2F20%2Fwifi-that-sees-through-walls%2F&psig=AOvVaw1xMESYP1pUSkyHeK3kCj3w&ust=1709751783820000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCPDE_PDn3YQDFQAAAAAdAAAAABAJ)
 
 Elevation -> Since most of the power of the antenna is radiated horizontally, lowering your elevation relative to it is going to significantly decrease your signal strength. (Walk a couple steps down the stairs and see how fast you lose signal)
 
