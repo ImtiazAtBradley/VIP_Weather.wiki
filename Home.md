@@ -1,1 +1,22 @@
-Welcome to the VIP_Weather wiki!
+# Welcome to the VIP_Weather wiki! 🌧️ 🌦️ 
+
+This wiki aims to showcase technologies used in the weather station, document the weather station, and log the path of development we've had so far. 
+
+# Purpose
+
+This weather station was developed by ECE-398 SPR 2024 class at Bradley University. We wanted to design an accessible weather station for all students to access any time. The goal is to get to a point where Bradley University students have a custom-tailored weather forecast just for them before having even to step outside.
+
+# First Prototype Deployed!
+
+On Friday, March 1st, the first prototype went live in the BECC (Business and Engineering Convergence Center) at Bradley. This was done with an ESP32 microcontroller, hosting its own WiFi network on the 2.4GHz band and publishing sensor data to its own HTTP server. Users connect to the weather station by connecting to the `Becc Weather Station`. A user's device should detect a captive portal and bring up current characteristics of the environment!
+
+# Gallery
+
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/313748d3-05e5-4536-94a4-b44e72197fc5)
+
+> First schematic of electronics deployed on March 1st
+
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/46af5762-f658-43a7-811e-1be00c02f6dd)
+
+> First live prototype of weather station
+
