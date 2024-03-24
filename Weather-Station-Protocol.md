@@ -4,6 +4,8 @@ The protocol defining messages that the microcontroller will send over the LoRa 
 
 This will focus on transmitting sensor data to the Raspberry Pi when there are multiple microcontrollers with different sensors.
 
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/2cbcff69-cd3f-4ea8-ad0a-1fb2dab65a1b)
+
 ## **DATA**
 
 We have the following integer data to transmit:
