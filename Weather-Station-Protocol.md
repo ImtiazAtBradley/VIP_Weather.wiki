@@ -86,6 +86,8 @@ Pres ID = 2 (integer) 10 (binary)
 
 RSCG ID = 3 (integer) 11 (binary)
 
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/19f19ee7-cdba-4d47-85a3-bb5a927f1ffd)
+
 # Message Specification
 
 All messages shall be sent in the following format, and shall be in network byte order:
