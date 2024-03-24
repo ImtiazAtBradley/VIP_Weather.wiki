@@ -20,3 +20,12 @@ On Friday, March 1st, the first prototype went live in the BECC (Business and En
 
 > First live prototype of weather station
 
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/9ed6d855-b321-45c2-aa79-2449c3ac1de1)
+
+> Prototype displayed publicly
+
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/bb1e935e-f183-4266-8cd5-09adda5d566d)
+
+> First outdoors test
+
+
