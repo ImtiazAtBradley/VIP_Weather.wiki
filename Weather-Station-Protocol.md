@@ -95,6 +95,7 @@ All messages shall be sent in the following format, and shall be in network byte
 <table>
   <tr>
     <td>UUID (64-bit)</td>
+    <td>MSG ID(16-bit)</td>
     <td>MSG (Variable-length)</td>
   </tr>
 </table>
@@ -106,11 +107,26 @@ A UUID will be a unique identifier assigned to each unique device communicating 
 - exactly 64 bits long
 - MSB format on message transmission
 
+### MESSAGE ID SPECIFICATION:
+
+Each message shall have a message ID attached to it, identifying the type of data contained in the message. The message ID shall:
+
+- Be exactly 2 bytes
+- Be populated after the UUID of the device sending the message
+
 ---
 
 ### MESSAGES:
 
 #### **ENV DATA MESSAGE**
+
+<table>
+   <tr>
+     <td>ID:</td>
+     <td>0x0010</td>
+   </tr>
+</table>
+
 <table>
    <tr>
      <td>Temperature (16 bits)</td>
@@ -164,15 +180,13 @@ A UUID will be a unique identifier assigned to each unique device communicating 
 **RSCG**
 <table>
   <tr>
-    <td colspan="5">RESERVED</td>
+    <td colspan="3">RESERVED</td>
     <td colspan="2">Cloudy/Sunny/Gloomy</td>
     <td>IS RAINING?</td>
   </tr>
   <tr>
-    <td>0b111</td>
-    <td>0b110</td>
-    <td>0b101</td>
-    <td>0b100</td>
+    <td>0b1111</td>
+    <td>...</td>
     <td>0b011</td>
     <td>0b010</td>
     <td>0b001</td>
