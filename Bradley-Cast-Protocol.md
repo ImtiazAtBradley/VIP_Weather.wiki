@@ -8,15 +8,15 @@ All messages shall be sent in the following format, and shall be in network byte
 
 <table>
   <tr>
-    <td>UUID (64-bit)</td>
-    <td>MSG ID(16-bit)</td>
+    <td>STATION ID (64-bit)</td>
+    <td>MSG ID (16-bit)</td>
     <td>MSG (Variable-length)</td>
   </tr>
 </table>
 
-### UUID SPECIFICATION:
+### STATION ID SPECIFICATION:
 
-A UUID will be a unique identifier assigned to each unique device communicating with the broker. The UUID will have the following requirements:
+A STATION ID will be a unique identifier assigned to each unique device communicating with the broker. The STATION ID will have the following requirements:
 
 - exactly 64 bits long
 - MSB format on message transmission
@@ -26,7 +26,7 @@ A UUID will be a unique identifier assigned to each unique device communicating 
 Each message shall have a message ID attached to it, identifying the type of data contained in the message. The message ID shall:
 
 - Be exactly 2 bytes
-- Be populated after the UUID of the device sending the message
+- Be populated after the UUID of the device sends the message
 
 # MESSAGES
 
@@ -116,7 +116,7 @@ Technical descriptions of each message capable of being sent over the Bradley-Ca
 - `Cloudy` = 1
 - `Gloomy` = 2
 
-Example (message is in hex): 
+Example Payload (in hex): 
 
 <table>
   <tr>
