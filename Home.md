@@ -10,6 +10,12 @@ This weather station was developed by ECE-398 SPR 2024 class at Bradley Universi
 
 On Friday, March 1st, the first prototype went live in the BECC (Business and Engineering Convergence Center) at Bradley. This was done with an ESP32 microcontroller, hosting its own WiFi network on the 2.4GHz band and publishing sensor data to its own HTTP server. Users connect to the weather station by connecting to the `Becc Weather Station`. A user's device should detect a captive portal and bring up current characteristics of the environment!
 
+# Ecclipse Environment Measurements by Weather Station
+
+This is data collected by the weather station in front of the BECC during the 2024 solar eclipse from 2:00 to 3:19 PM. Primarily, the temperature change is the most interesting of them all.
+
+![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/2fc69a9a-84c2-4cf8-a3b3-441993c6b4a1)
+
 # Gallery
 
 ![image](https://github.com/ImtiazAtBradley/VIP_Weather/assets/159337982/313748d3-05e5-4536-94a4-b44e72197fc5)
