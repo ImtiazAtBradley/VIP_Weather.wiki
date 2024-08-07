@@ -1,3 +1,7 @@
+# IMPORTANT
+
+This is a *proposed* protocol, and is currently UNIMPLEMENTED. See the README for details on ASCII encoded protocol currently implemented. Note the radio being used currently does NOT support raw, binary data transmission. 
+
 # Overview
 
 This section of the WiKi is our temporary home for our protocol documentation until our protocol outgrows it, or we find something better-suited. For an overview on the Bradley-Cast protocol, see the "Weather Station Protocol" WiKi page, which talks about design decisions for the protocol. 
