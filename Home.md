@@ -2,6 +2,8 @@
 
 This wiki aims to showcase technologies used in the weather station, document the weather station, and log the path of development we've had so far. 
 
+Documentation for a great majority of this project is available [here](https://github.com/ImtiazAtBradley/VIP_Weather/wiki/Big-Book-O%60-Weather-Station)
+
 # Purpose
 
 This weather station was developed by ECE-398 SPR 2024 class at Bradley University. We wanted to design an accessible weather station for all students to access any time. The goal is to get to a point where Bradley University students have a custom-tailored weather forecast just for them before having even to step outside.
