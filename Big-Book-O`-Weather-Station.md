@@ -34,7 +34,7 @@ The BU Weather Station project is a mix of web, embedded, and server technologie
 
 ## GitHub
 
-![Github Logo](./github.png)
+![Github Logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/github.png)
 
 **What it is:** [Github](https://www.github.com) is a online platform for hosting [git](https://git-scm.com) projects as "[repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)" online, so it's easy for you, and all the people you work with, to access your code. It's free for individual users and boats both public and private hosting for your code bases. Use this tool if you have code that you would like to share with other people, and you don't have your own server to host it on.
 
@@ -46,7 +46,7 @@ The BU Weather Station project is a mix of web, embedded, and server technologie
 
 ## Git
 
-![git logo](./git.png)
+![git logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/git.png)
 
 **What it is:** [git](https://git-scm.com) is a [version control tool](https://en.wikipedia.org/wiki/Version_control), used for tracking versions of code, across multiple users, and combining those versions into a single source of truth using the ideas of: "branches", "merging", and "commits."
 
@@ -75,7 +75,7 @@ The primary gain we use is the fact we can develop in parallel, all of us can be
 
 ## OnShape:
 
-![onshape logo](./onshape.PNG)
+![onshape logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/onshape.PNG)
 
 **What it is:** [OnShape](https://cad.onshape.com) is a cloud-based [MCAD](https://en.wikipedia.org/wiki/Computer-aided_design) software we use for all our mechanical design. If you are not familiar with MCAD (Mechanical Computer-Aided Design), it is software that is used for making a plan on how you are going to put mechanical parts together, as well as creating those mechanical parts from the ground-up. MCAD programs use [parametric and direct modeling](https://www.autodesk.com/products/fusion-360/blog/parametric-modeling-fusion-360-overview/) to create solids, that you can then use [additive or subtractive](https://blogs.autodesk.com/advanced-manufacturing/2018/07/29/additive-vs-subtractive-manufacturing-whats-the-difference/) manufacturing techniques to fabricate your parts. MCAD is great if you need to design a bracket to mount something, or design something to then 3d print. 
 
@@ -95,7 +95,7 @@ Note that the actual mechanical assembly will differ from this CAD document. Thi
 
 ## Visual Studio Code:
 
-![vscode logo](./vs-code.png)
+![vscode logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/vs-code.png)
 
 **What it is:** [VsCode](https://code.visualstudio.com) is a text editor, primarily used by software developers to edit the text files that contain computer code. Seriously, this is just a glorified NotePad. However, we call text editors with these kinds of integration an "[IDE](https://en.wikipedia.org/wiki/Integrated_development_environment)." VsCode is an integral tool in most developers workflow anymore, and is one of the most popular text editors out there at the moment. VsCode is useful because of its advanced text editing features, extensions, and integrations with other technologies that make the lives of us developers pretty easy while editing source files. 
 
@@ -107,7 +107,7 @@ We chose VsCode as our text editor because it is accessible, well-tested, and ve
 
 ## Nginx:
 
-![nginx logo](./nginx.png)
+![nginx logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/nginx.png)
 
 **What it is:** [Nginx](https://nginx.org/en/) is a [server](https://en.wikipedia.org/wiki/Server_(computing)) that can be used as a [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy), [HTTP](https://en.wikipedia.org/wiki/Web_server) server, [mail server](https://www.cloudflare.com/learning/email-security/what-is-a-mail-server/), and a general TCP/UDP gateway. It is not immediately obvious what this software is doing, but I will try to explain. 
 
@@ -125,7 +125,7 @@ This is how the BU Weather Station is using the software, and this is called a "
 
 ## Redis:
 
-![redis logo](./redis.png)
+![redis logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/redis.png)
 
 **What it is:** [Redis](https://redis.io) is a [database](https://en.wikipedia.org/wiki/Database). If you have ever wrote a single line of code, you know that storing data is an integral part of writing any software application. However, data can get so big that you cannot just store hundreds, or thousands of data records in a list in the [stack](https://en.wikipedia.org/wiki/Stack-based_memory_allocation), in code somewhere. Databases are also used so that multiple applications can access the same data without conflicting. 
 
@@ -142,7 +142,7 @@ This data is then queried by a different service, the API, which makes the data 
 
 ## KiCad:
 
-![kicad logo](./kicad.png)
+![kicad logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/kicad.png)
 
 **What it is:** [KiCad](https://www.kicad.org) is an [ECAD](https://en.wikipedia.org/wiki/Electronic_design_automation) tool, (Electronic Computer-Aided Design) primarily used for designing circuit boards, and doing a limited amount of [simulation](https://www.kicad.org/discover/spice/). ECAD tools are perfect for when you want to upgrade from a [breadboard](https://en.wikipedia.org/wiki/Breadboard), or [perf board](https://en.wikipedia.org/wiki/Perfboard) to a [PCB (Printed Circuit Board)](https://en.wikipedia.org/wiki/Printed_circuit_board). Most ECAD tools (KiCad included) are split up into a schematic editor, and then a board editor. You use the [schematic editor](https://docs.kicad.org/8.0/en/eeschema/eeschema.html) for designing your circuit, and then the [board editor](https://docs.kicad.org/8.0/ca/pcbnew/pcbnew.html) for designing the actual board itself. 
 
@@ -156,7 +156,7 @@ For now, we primarily use it for documentation, all of the circuits that are doc
 
 ## VirtualBox:
 
-![virtualbox logo](./virtualbox.png)
+![virtualbox logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/virtualbox.png)
 
 **What it is:** [Oracle VM Virtualbox](https://www.virtualbox.org) is [virtualization software](https://en.wikipedia.org/wiki/Virtualization), used to run [virtual machines](https://en.wikipedia.org/wiki/Virtual_machine) on a host machine, which are used for testing software, networking, or just generally when you need another OS to test something. It works by orchestrating the hardware on your machine to run a guest virtual operating system that thinks it has its own hardware, without ever knowing that theres another OS on the same machine. It's useful if you want to test software that runs on another operating system, run a [Linux](https://en.wikipedia.org/wiki/Linux)-based server on your Windows machine, or want to play around with a different OS without uninstalling your current OS.
 
@@ -164,7 +164,7 @@ For now, we primarily use it for documentation, all of the circuits that are doc
 
 ## Ubuntu Server
 
-![ubntu logo](./ubuntu.png)
+![ubuntu logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/ubuntu.png)
 
 **What it is:** [Ubuntu](https://ubuntu.com/download) is a company that makes a couple of very opular [Linux-Based operating systems](https://en.wikipedia.org/wiki/Linux): [Ubuntu-Server](https://ubuntu.com/server), and [Ubuntu-Desktop](https://ubuntu.com/desktop). Ubntu server is an operating system that can run on lots of different hardware, which comes with no desktop, and only a terminal for interaction. It's super "light," and can run on low-power hardware. 
 
@@ -176,7 +176,7 @@ This is an over-the-top example, but you get the idea. No need to have an OS tha
 
 ## C/C++ W/ PlatformIO:
 
-![platformio logo](./platformio.png)
+![platformio logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/platformio.png)
 
 **What it is:** For this project, we needed a way to quickly prototype and develop [firmware](https://en.wikipedia.org/wiki/Firmware) for the [ESP32 Microcontroller](https://en.wikipedia.org/wiki/ESP32). In order to accommodate those that have never written firmware before, we are using the [Arduino framework](https://www.arduino.cc/reference/en/), as its easier for beginners to enter under. Now, the Arduino framework is a poor choice for a production-deployed system like this, that would require far more control to be secure and efficient, but we, as the dev team, traded the control and quality of a micro-specific framework like [esp-idf](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html), and went to Arduino to make the project more accessible. 
 
@@ -208,7 +208,7 @@ Beyond the fact that this software runs on systems that are POSIX compliant (typ
 
 ## JavaScript W/ Next.js:
 
-![nextjs logo](./nextjs.png)
+![nextjs logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/nextjs.png)
 
 **What it is:** [Next.js](https://nextjs.org/docs) is a [React](https://react.dev) framework for building full [stack](https://en.wikipedia.org/wiki/Solution_stack#Full-stack_developer) web applications. Next.js also bundles tools for compiling, building, and deploying your web application. Everything developed with Next.js is written in [Typescript](https://www.typescriptlang.org)/[Javascript](https://en.wikipedia.org/wiki/JavaScript). For our project, we chose Typescript.
 
@@ -220,7 +220,7 @@ Next.js is useful when you want to get a web application off the ground quickly 
 
 ## JavaScript W/ Node.js:
 
-![nodejs logo](./nodejs.png)
+![nodejs logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/nodejs.png)
 
 **What it is:** [Node.js](https://nodejs.org/en) is a [runtime environment](https://en.wikipedia.org/wiki/Runtime_system) so that we can run javascript outside of the browser. Lots of APIs use Node.js with [express.js](https://en.wikipedia.org/wiki/Express.js) on the back-end to access databases and return the data through [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) as [JSON](https://en.wikipedia.org/wiki/JSON). 
 
@@ -232,7 +232,7 @@ If you read the [redis](https://redis.io) section, you know that we have a bunch
 
 ## ESP32 Microcontroller
 
-![esp32 micro](./esp32.png)
+![esp32 micro](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/esp32.png)
 
 **What it is:** The [ESP32 Microcontroller](https://en.wikipedia.org/wiki/ESP32) is essentially a super-small, use-case-specific computer that has small memory, and a weak processor that does one thing, over and over again. [Microcontrollers](https://en.wikipedia.org/wiki/Microcontroller) in general are use-case specific devices complete with a CPU, Memory, and [Peripherals](https://electronicguidebook.com/what-are-microcontroller-peripherals/) which are used for interfacing with lower-level [ICs](https://en.wikipedia.org/wiki/Integrated_circuit), typically through [serial communication](https://en.wikipedia.org/wiki/Serial_communication). 
 
@@ -288,7 +288,7 @@ This is similar to our mail metaphor. Your street can be the "network" part of t
 
 > The important take-away from this is that every computer on a network has an IP address, and that IP address describes both a subnet, and a host address, which is how the "mail" (packets) of the internet are transferred in and across networks.
 
-![ipv4 address](./ipv4-address-bytes.png)
+![ipv4 address](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/ipv4-address-bytes.png)
 
 > [image link](https://docs.digitalocean.com/screenshots/vpc/vpc-ip-anatomy.6b178b63cc72849678ddaddc133b6acf233c87b67a938a20a057a2601beaa91c.png)
 
@@ -300,7 +300,7 @@ Next, I would like to point out: I am going to use the word **server(s)** to des
 
 Servers and your computer both have IP addresses. Your computer, if it knows a server's address, can send network packets too it. That is pretty much that! The BU Weather station uses servers for this purpose, to send data to and from various computers that all share a network, or are otherwise reachable on that network. Later in this document, we will go into more specific detail on what services are doing what, and what data is available publicly by clients, and what is internal. 
 
-![servers working](./servers-transfering.gif)
+![servers working](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/servers-transfering.gif)
 > [image credit](https://giffiles.alphacoders.com/276/2767.gif)
 
 > Note there are some more advanced things going on to ensure that the Bradley University network can connect to the BU Weather Station server, but that will all be documented somewhere when the time is appropriate, and for those that have the knowledge/experience to use it.
@@ -321,9 +321,9 @@ Understanding the basics of how an [antenna](https://en.wikipedia.org/wiki/Anten
 
 Antennas are nothing more than a wire that is designed to resonate at a certain frequency (and a small range around it), kind of like a tuning fork. Just instead of pressure waves, the antenna "wiggles" the electrons around it, creating a propagating electro-magnetic field (seen below). Note that for our antenna, we are running at 915MHz, which is part of the [ISM](https://en.wikipedia.org/wiki/ISM_radio_band) (Industrial Scientific and Medical) band, as allocated by the [FCC](https://en.wikipedia.org/wiki/Federal_Communications_Commission)
 
-![dipole antenna](./dipole-antenna.gif)
+![dipole antenna](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/dipole-antenna.gif)
 
-![antenna field](./antenna-field.gif)
+![antenna field](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/antenna-field.gif)
 
 > [image credits](https://en.wikipedia.org/wiki/Antenna_(radio))
 
@@ -343,7 +343,7 @@ In laymen's terms, we say: "Hey, LoRa, we need you to send `01001000 01000101 01
 
 LoRa transmits data over the antenna through a process called CSS ([Chirp Spread Spectrum](https://en.wikipedia.org/wiki/Chirp_spread_spectrum)) where 1's and 0's are represented by "up-chirps" and "down-chirps" in frequency. 
 
-![chirps galore](./css.png)
+![chirps galore](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/css.png)
 
 > [image credit](https://raw.githubusercontent.com/ttulka/blog-assets/master/lora-spreading-factor-explained/lora-chirps.png)
 
@@ -357,7 +357,7 @@ LoRa uses a combination of these chirps in a cool way to transmit our binary dat
 
 ## Microcontrollers
 
-![uno r3](./unor3.jpg)
+![uno r3](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/unor3.jpg)
 
 [Microcontrollers](https://en.wikipedia.org/wiki/Microcontroller) are an integral part of many projects that require some level of computer processing, or interfacing with external [IC](https://en.wikipedia.org/wiki/Integrated_circuit)s. 
 
@@ -380,7 +380,7 @@ GPIO is the: General Purpose In/Out, and is used to read/write digital signals (
 
 You can see some of these in the block diagram below of an ESP32-S2 microcontroller with WiFi and Bluetooth capabilities
 
-<img src="./esp32block.jpg" width="600">
+<img src="https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/esp32block.jpg" width="600">
 
 >[image credit](https://www.electronics-lab.com/wp-content/uploads/2020/03/ESP32-block-diagram.jpg)
 
@@ -555,7 +555,7 @@ The "BU Weather Station" project is comprised of a few distinct sets of hardware
 
 You can see how this is all split up in this block diagram:
 
-![Block Diagram](./weather-station-block.png)
+![Block Diagram](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/weather-station-block.png)
 
 The firmware communicates with a LoRa radio that operates on the 915MHz band, which transmits frames from the weather station to the broker which is hosted on the server software (that is somehow attached to another radio through a serial connection)
 
@@ -565,7 +565,7 @@ TODO: INSERT SAMPLE HERE
 
 Then, users can access a user interface from a web server running on the server hardware. Users navigate to the server on the network, and can go to the website to be presented with this interface: 
 
-![Weather Station Website](./weather-station-website.png)
+![Weather Station Website](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/weather-station-website.png)
 
 ## Why LoRa (915Mhz) Radio? 
 
@@ -583,7 +583,7 @@ So what is wrong with just using WiFi/Bluetooth? Well... nothing, depending on t
 
 Have you ever sat in your car outside, and try to start your music? You may relate to the frustration of realizing that your phone is still connected to the WiFi, so you angrily switch to cellular data because your WiFi sucks. But you are right outside your house! This is because WiFi has relatively short range, especially because the higher frequencies (2.4GHz/5GHz depending on what type of "router" you are using) have to pass through obstacles. See this image below that gives a better idea of what happens when these signals pass through walls:
 
-![wifi-bluetooth through walls](./wifi-blu-rf-example.png)
+![wifi-bluetooth through walls](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/wifi-blu-rf-example.png)
 
 This is a bit of a dramatization, and I am not sure what the *exact* test that resulted in this image was, but you get the idea, the signal decays rapidly in a normal sized home. However, this is why we cannot use WiFi/Bluetooth. Higher frequencies just generally don't travel as far.
 
