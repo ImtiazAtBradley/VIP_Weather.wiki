@@ -12,35 +12,35 @@ Be a good developer, pay the gift of information forward, and give credit to you
 
 # Abstract
 
-The bradley weather station is a project realized and maintained by the ECE398 class in the Bradley University electrical engineering department. This project was started in the sprint of 2024 by the second-ever group of ECE 398 Vertically Integrated Projects students at Bradley University. The weather station aims to be an exercise in both hardware, software, and manufacturing as it relates to the field of electrical engineering and as a project, holds something for beginners, up to experts. 
+The Bradley Weather Station is a project realized and maintained by the ECE398 class in the Bradley University Electrical and Computer Engineering Department. This project was started in the Spring of 2024 by the second-ever group of ECE 398 Vertically Integrated Projects students at Bradley University. The Weather Station aims to be an exercise in both hardware, software, and manufacturing as it relates to the field of Electrical Engineering and as a project and holds something for beginners through to experts. 
 
-Eventually, this weather station will be accessible by all student on campus, and will have a public API available to all who want to use it. The goal of this project is to not only provide a service to the students on Bradley University's campus, but also have a long-term support project within the ECE 398 group that is easy to dip in and out and work on as time goes on. Furthermore, it's our hope that other classes can use the data provided by the weather station as test data, or otherwise help learning experiences. 
+Eventually, the Weather Station will be accessible by all students on campus by use of a public API. The goal of this project is to not only provide a service to the students on Bradley University's campus, but also have a long-term support project within the ECE 398 group that is easy to dip in and out and work on as time goes on. Furthermore, it's our hope that other classes can use the data provided by the Weather Station as test data, or otherwise aid learning experiences. 
 
 # About This Document
 
-The goal of this document is to teach you, the reader, everything you could possibly need to know about the Bradley University weather station, and it's development. This document will probably be updated with every major release of the weather station, and new features (every semester or so). More up-to-date instructions and details *should* be made available in the README.md in the root of this project, with the particular branch that is being worked on. 
+The goal of this document is to give a total technical overview of the Bradley University Weather Station and its continuous development. This document will be tentatively updated with major releases of the Weather Station, as well as new features being added on a roughly semester basis. More up-to-date instructions and details *should* be made available in the README.md in the root of this project, with the particular branch that is being worked on. 
 
-Also, part of the documentation is the source code itself. There are lots of comments, function descriptions, file descriptions, etc. That are going to help *tremedously* in understanding the software at hand. It is **highly** encouraged to look through that source to get a firm understanding of this project. This document alone, without that source, would not be enough to fully understand this project.
+Also, part of the documentation is the source code itself. There are lots of comments, function descriptions, file descriptions, etc. that will help *tremedously* in understanding the software at hand. It is **highly** encouraged to look through that source to get a firm understanding of this project. This document alone, without that source, would not be enough to fully understand this project.
 
 **Structure**
 
-First, this document will go into extreme detail of the requirements, assembly, and setup instructions for the **whole** project, hardware and software, including assembly of the weather station itself and the parts and electrical connections needed. 
+First, this document will go into extreme detail of the requirements, assembly, and setup instructions for the **full** project, hardware and software, including assembly of the Weather Station itself, including parts and electrical connections needed. 
 
-Next, this document will go into detail behind the engineering of the weather station itself, design decisions that were made, and the various technology that makes this thing tick. This document will also go into a description of the parts that were used, and why, as well as an overall introduction to the project itself.
+Next, this document will go into detail behind the engineering of the Weather Station itself, design decisions that were made, and the various technologies that serve as the backbone of the project. This document will also go into a description of the parts that were used, the reasoning behind choosing said parts, as well as an overall introduction to the project itself.
 
 # Technologies Used
 
-The BU Weather Station project is a mix of web, embedded, and server technologies used to make the project work, from user to hardware. Below, I'll describe some of the technologies/software/frameworks we used to make this project happen, and a brief description of what they do:
+The BU Weather Station project is a mix of web, embedded, and server technologies used, spanning from user to hardware. Below, descriptions of most of the technologies/software/frameworks we used to build the Weather Station are provided, as well as a brief explanation of their purpose:
 
 ## GitHub
 
 ![Github Logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/github.png)
 
-**What it is:** [Github](https://www.github.com) is a online platform for hosting [git](https://git-scm.com) projects as "[repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)" online, so it's easy for you, and all the people you work with, to access your code. It's free for individual users and boats both public and private hosting for your code bases. Use this tool if you have code that you would like to share with other people, and you don't have your own server to host it on.
+**What it is:** [Github](https://www.github.com) is a online platform for hosting [git](https://git-scm.com) projects as "[repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)" online, making it easy for people to access and edit code. It's free for individual users and boats both public and private hosting for your code bases. Use this tool if you have code that you would like to share with other people when you don't have your own server to host it on.
 
 >NOTE: The "git" in "GitHub" refers to a separate entity, which is described below. "git" is the tool, "GitHub" is the website where project can be stored (or "hosted"), using that tool.
 
-**How BU Weather Station Uses it:** GitHub is the platform which us on the BU Weather Station team hosts our code, and how we collaborate with each-other easily without having to physically share files (like on a hard drive or usb storage device). Everything is done easily through the internet.
+**How BU Weather Station Uses it:** GitHub is the platform where we host our code and how we collaborate with each other easily without having to physically share files (ex. hard drive, USB storage device). Everything is done easily through the internet.
 
 ***You're reading this very wiki page on GitHub!***
 
@@ -50,15 +50,15 @@ The BU Weather Station project is a mix of web, embedded, and server technologie
 
 **What it is:** [git](https://git-scm.com) is a [version control tool](https://en.wikipedia.org/wiki/Version_control), used for tracking versions of code, across multiple users, and combining those versions into a single source of truth using the ideas of: "branches", "merging", and "commits."
 
-Have you ever been working on a word document, and realized that you actually liked the version you had yesterday at 10:49pm? Well, that's the problem version control serves to solve. In software, you typically have a folder which contains a bunch of files. You change those files, and well... you make code, right? Well, as software developers, we go through lots of different versions, test many different things, and write a bunch of temporary testing code. If you, as a developer, make an extreme change and find out it does not work, you do not want to go through 10 different files and hundreds of lines of code to change everything back, if you get it changed back correctly.
+Have you ever been working on a word document and realized that you actually preferred the version you had previously? That's the problem version control serves to solve. In software, you typically have a folder which contains a bunch of files. As software developers, we go through lots of different versions, test many different things, and write a bunch of temporary testing code. If you, as a developer, make an extreme change and find out it does not work, you do not want to go through 10 different files and hundreds of lines of code to change everything back, especially if you get it changed back correctly.
 
-Version control solves this: you "commit" code when you are at a stopping point, and git saves the changes you made so that you can go back to them whenever you want. You can "branch" off at any particular point, and work on something without effecting another copy of your code, and when you are happy with your changes, you can "merge" it back in. 
+Version control solves this: You "commit" code when you are at a stopping point, and git saves the changes you made so that you can go back to them whenever you want. You can "branch" off at any particular point, and work on something without effecting another copy of your code, and when you are happy with your changes, you can "merge" it back in. 
 
-That last paragraph is what makes git special, and so popular. The idea of "commit", "branch" and "merge" was revolutionary, and set the standard for how we develop software now. 
+That last paragraph is what makes git special and popular. The idea of "commit", "branch" and "merge" was revolutionary, and set the standard for how we develop software now. 
 
 > Another popular source control software is called "[Subversion](https://subversion.apache.org)." It works a little differently than git, but is used more commonly outside of software development, in places like [ECAD](https://en.wikipedia.org/wiki/Electronic_design_automation) or [MCAD](https://en.wikipedia.org/wiki/Computer-aided_design) projects.
 
-There is far too much to say about version control to say it all here, so I would recommend going out and seeing how to use it. The git client(s) I recommend to those using this particular project are:
+This is only a very brief description of version control, so it is highly recommended to test the software for yourself. The git client(s) we recommend to those using this particular project are:
 
 > NOTE: A "git client" is a piece of software that makes it easy to use version control, and gives you a graphical user interface for what is normally a bunch of commands.
 
@@ -67,7 +67,7 @@ There is far too much to say about version control to say it all here, so I woul
 - [GitHub Desktop](https://desktop.github.com/download/) - Free (doesn't have as many features, great for beginners)
 - [Other alternatives](https://git-scm.com/downloads/guis) recommended by git themselves
 
-**How BU Weather Station Uses it:** The BU Weather station uses git as its version control software, and how we can develop features in parallel, and collaborate on projects. Collaborators use git to make changes to their code, make branches to develop their own features, and merge back into other branches to add their features.
+**How BU Weather Station Uses it:** The BU Weather Station team uses git as its version control software to develop features in parallel and collaborate on projects. Collaborators use git to make changes to their code, make branches to develop their own features, and merge back into other branches to add their features.
 
 The primary gain we use is the fact we can develop in parallel, all of us can be working on our own features without stepping on each others toes.
 
@@ -77,19 +77,19 @@ The primary gain we use is the fact we can develop in parallel, all of us can be
 
 ![onshape logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/onshape.PNG)
 
-**What it is:** [OnShape](https://cad.onshape.com) is a cloud-based [MCAD](https://en.wikipedia.org/wiki/Computer-aided_design) software we use for all our mechanical design. If you are not familiar with MCAD (Mechanical Computer-Aided Design), it is software that is used for making a plan on how you are going to put mechanical parts together, as well as creating those mechanical parts from the ground-up. MCAD programs use [parametric and direct modeling](https://www.autodesk.com/products/fusion-360/blog/parametric-modeling-fusion-360-overview/) to create solids, that you can then use [additive or subtractive](https://blogs.autodesk.com/advanced-manufacturing/2018/07/29/additive-vs-subtractive-manufacturing-whats-the-difference/) manufacturing techniques to fabricate your parts. MCAD is great if you need to design a bracket to mount something, or design something to then 3d print. 
+**What it is:** [OnShape](https://cad.onshape.com) is a cloud-based [MCAD](https://en.wikipedia.org/wiki/Computer-aided_design) software we use for all our mechanical design. If you are not familiar with MCAD (Mechanical Computer-Aided Design), it is software that is used for creating a plan to put mechanical parts together, as well as creating those mechanical parts from the ground-up. MCAD programs use [parametric and direct modeling](https://www.autodesk.com/products/fusion-360/blog/parametric-modeling-fusion-360-overview/) to create solids, that you can then use [additive or subtractive](https://blogs.autodesk.com/advanced-manufacturing/2018/07/29/additive-vs-subtractive-manufacturing-whats-the-difference/) manufacturing techniques to fabricate your parts. MCAD is great if you need to design a bracket to mount something, or design something to then 3D print, among many other uses. 
 
-OnShape in particular was friendly because of its ability to collaborate like no other software, along with its availability. Unlike other software, OnShape is pretty much free for our purposes, and is free for everyone (as long as your documents are public), provided you are using the basic features of the software. 
+OnShape in particular was friendly because of its ability to collaborate like no other software, alongside its availability. Unlike other software, OnShape is pretty much free for our purposes, and is free for everyone (as long as your documents are public), provided you are using the basic features of the software. 
 
-Ok, yes, the burning question in the room: Why are we not using other software that is closer to industry standard? Yes, [Fusion360](https://www.autodesk.com/products/fusion-360/overview?term=1-YEAR&tab=subscription), [SolidWorks](https://www.solidworks.com), [Inventor](https://www.autodesk.com/products/inventor/overview?term=1-YEAR&tab=subscription), [Creo](https://www.ptc.com/en/products/creo/), etc. are far more industry-standard than what OnShape is, but because of the portability and accessibility of OnShape to non-mechanical-engineers, it was chosen. Furthermore, it is ***Free*** for anyone that wants to collaborate on it. And, this project was supposed to focus on electrical engineering topics, and not the complexities of mechanical design. 
+All of this begs the question: Why are we not using other software that is closer to industry standard? Yes, [Fusion360](https://www.autodesk.com/products/fusion-360/overview?term=1-YEAR&tab=subscription), [SolidWorks](https://www.solidworks.com), [Inventor](https://www.autodesk.com/products/inventor/overview?term=1-YEAR&tab=subscription), [Creo](https://www.ptc.com/en/products/creo/), etc. are far more industry-standard than what OnShape is. However, because of the portability and accessibility of OnShape to non-mechanical-engineers, it fit our intended uses best. Furthermore, it is ***Free*** to anyone that wants to collaborate on it, which is an significant benefit none of the software listed above shares. The goal of this project was also to focus on electrical engineering topics, and not the complexities of mechanical design. 
 
-With that said, I know for a fact that Fusion360 has a educational and [hobby](https://www.autodesk.com/products/fusion-360/personal) license available for free, so if it is your kind of thing, go check that out. It is definitely worth learning Fusion360, or other softwares that where mentioned here, it is genuinely useful knowledge.
+With that said, Fusion360 has an educational and [hobby](https://www.autodesk.com/products/fusion-360/personal) license available for free, so check that out if you are interested. It is worth learning Fusion360 and/or other software mentioned here because of the useful mechanical design tools they provide.
 
-> A bit of an aside, but if you are interesting in an Autodesk AutoCAD alternative, check out [QCAD](https://www.qcad.org/en/), it's my personal favorite low-cost 2d design software. 
+> A bit of an aside, but if you are interesting in an Autodesk AutoCAD alternative, check out [QCAD](https://www.qcad.org/en/), it is a personal favorite low-cost 2D design software. 
 
-**How BU Weather Station Uses it:** The BU Weather station uses OnShape as its primary MCAD tool for designing the rain sensor, custom mounts, and modelling the whole enclosure, electronics, and the rest of the mechanical system to make sure everything fits. It has been an invaluable tool for designing the different mechanical parts we have needed throughout the semester.
+**How BU Weather Station Uses it:** The BU Weather station uses OnShape as its primary MCAD tool for designing the rain sensor and custom mounts, as well as modelling the whole enclosure, electronics, and the rest of the mechanical system. It has been an invaluable tool for designing the different mechanical parts we have needed throughout the semester.
 
-The CAD is available publicly [here](https://cad.onshape.com/documents/38c15368c41f2224b0adceca/w/e0d05cb6b75a73d47582f798/e/3b5444fd38487075b7c6d656?renderMode=0&uiState=66b572199c4ab131f3073ad0). You can make a copy and edit it, or request access from the owner.
+The CAD is available publicly [here](https://cad.onshape.com/documents/38c15368c41f2224b0adceca/w/e0d05cb6b75a73d47582f798/e/3b5444fd38487075b7c6d656?renderMode=0&uiState=66b572199c4ab131f3073ad0). You can make a copy and edit it or request access from the owner.
 
 Note that the actual mechanical assembly will differ from this CAD document. This is more for rough reference and practice than anything. 
 
@@ -97,29 +97,29 @@ Note that the actual mechanical assembly will differ from this CAD document. Thi
 
 ![vscode logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/vs-code.png)
 
-**What it is:** [VsCode](https://code.visualstudio.com) is a text editor, primarily used by software developers to edit the text files that contain computer code. Seriously, this is just a glorified NotePad. However, we call text editors with these kinds of integration an "[IDE](https://en.wikipedia.org/wiki/Integrated_development_environment)." VsCode is an integral tool in most developers workflow anymore, and is one of the most popular text editors out there at the moment. VsCode is useful because of its advanced text editing features, extensions, and integrations with other technologies that make the lives of us developers pretty easy while editing source files. 
+**What it is:** [VsCode](https://code.visualstudio.com) is a text editor primarily used by software developers to edit the text files that contain computer code. In other words, it is a glorified NotePad. However, we call text editors with this kind of integration an "[IDE](https://en.wikipedia.org/wiki/Integrated_development_environment)." VsCode is an integral tool in most developers workflow and is one of the most popular text editors out there at the moment. VsCode is useful because of its advanced text editing features, extensions, and integrations with other technologies that significantly ease the process of editing source files. 
 
-We chose VsCode as our text editor because it is accessible, well-tested, and versatile along the whole path of development for the weather station. This is the editor we used for the embedded firmware, writing the server applications, and for the API. VsCode has support for it all through its extensions feature. It was far easier to use one tool to do most of the jobs, rather than a bunch of different IDEs for all the different sectors of this project.
+We chose VsCode as our text editor because it is accessible, well-tested, and versatile along the whole path of development of the Weather Station. This is the editor we used for the embedded firmware, writing the server applications, and for the API. VsCode has support for it all through its extensions feature. It was far easier to use mostly one tool rather than several different IDEs for all the different sectors of this project.
 
-**How BU Weather Station Uses it:** We use VsCode to edit all of the code for the BU Weather Station project, as well as running some of those softwares locally.
+**How BU Weather Station Uses it:** We use VsCode to edit all of the code for the BU Weather Station project as well as running some of the software locally.
 
-> NOTE: VsCode actually has a git client built in, and you can get an extension called "GitLens" to make that integration even better. (GitLens may be paid now, it's been a while since I have used it)
+> NOTE: VsCode actually has a git client built in, and you can get an extension called "GitLens" to make that integration even better.
 
 ## Nginx:
 
 ![nginx logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/nginx.png)
 
-**What it is:** [Nginx](https://nginx.org/en/) is a [server](https://en.wikipedia.org/wiki/Server_(computing)) that can be used as a [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy), [HTTP](https://en.wikipedia.org/wiki/Web_server) server, [mail server](https://www.cloudflare.com/learning/email-security/what-is-a-mail-server/), and a general TCP/UDP gateway. It is not immediately obvious what this software is doing, but I will try to explain. 
+**What it is:** [Nginx](https://nginx.org/en/) is a [server](https://en.wikipedia.org/wiki/Server_(computing)) that can be used as a [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy), [HTTP](https://en.wikipedia.org/wiki/Web_server) server, [mail server](https://www.cloudflare.com/learning/email-security/what-is-a-mail-server/), and a general TCP/UDP gateway. It is not immediately obvious this software functions and is difficult to explain.
 
-> NOTE: The term "server" is typically used interchangably to reference the software on a computer that actually processes the network requests, and the computer that is doing the work itself. For the sake of this section, "service" will mean the software, and "server" will mean the actual hardware. 
+> NOTE: The term "server" is typically used interchangeably to reference the software on a computer that actually processes the network requests, including the computer that is doing the work itself. For the sake of this section, "service" will mean the software, and "server" will mean the actual hardware. 
 
-Nginx's job is to handle incoming request from other [client](https://en.wikipedia.org/wiki/Client_(computing)) computers. That is the very high-level explanation. Have you ever visited [www.google.com?](https://www.google.com) You probably have. When your computer reaches out and asks another computer for the files to display google to you, a piece of software (like Nginx) has to give your computer (or "serve") those files. This is Nginx's purpose. 
+The function of Nginx's is to handle incoming requests from other [client](https://en.wikipedia.org/wiki/Client_(computing)) computers, which is the very high-level explanation. Have you ever visited [www.google.com?](https://www.google.com) You probably have. When your computer reaches out and asks another computer for the files to display Google to you, a piece of software (like Nginx) has to give your computer (or "serve") those files. This is Nginx's purpose. 
 
-Not only can it serve files from somewhere on the server it is running on to another server, but it can also re-direct your connection to another service, typically running on another [port](https://en.wikipedia.org/wiki/Port_(computer_networking)) on the same server as Nginx, or another server entirely. You can think of a port as another door your network traffic can knock on, but it is on the same preverbal apartment building that is the server (ther are tens of thousands of ports, [HTTP traffic is on port 80, HTTPS traffic](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) (what something like google would use) is on port 443, and is used to transfer the HTML for websites).
+Not only can it serve files from somewhere on the server it is running on to another server, but it can also re-direct your connection to another service, typically running on another [port](https://en.wikipedia.org/wiki/Port_(computer_networking)) on the same server as Nginx, or another server entirely. You can think of a port as another door your network traffic can knock on, but it is on the same preverbal apartment building that is the server (there are tens of thousands of ports, [HTTP traffic is on port 80, HTTPS traffic](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) (what something like google would use) is on port 443, and is used to transfer the HTML for websites).
 
 This is how the BU Weather Station is using the software, and this is called a "reverse-proxy."
 
-[Why not just expose the services to the internet, through their respective ports?](https://www.slingacademy.com/article/why-use-nginx-web-application-serving/) Short answer, it is easier. The long answer involves security considerations, separation of concerns, logging, load balancing (not that we'd need it), and how you would resolve which request should go to what service/server, based on what port it came in on and what it wants, yadda yadda. Regardless if exposing our services directly is a viable option, this is good practice for what is done in industry (loosely).
+[Why not just expose the services to the internet, through their respective ports?](https://www.slingacademy.com/article/why-use-nginx-web-application-serving/) Short answer, it is easier. The long answer involves security considerations, separation of concerns, logging, load balancing (not that we'd need it), and how you would resolve which request should go to what service/server, based on what port it came in on and what it wants. Regardless if exposing our services directly is a viable option, this is good practice for what is done in industry (loosely).
 
 **How BU Weather Station Uses it:** The BU Weather station uses Nginx as a reverse-proxy for routing traffic either to the client front-end server to view the data, or the API running on a different port, which serves the raw data from the database. Basically, Nginx is the network traffic chauffer of this project. 
 
@@ -127,70 +127,70 @@ This is how the BU Weather Station is using the software, and this is called a "
 
 ![redis logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/redis.png)
 
-**What it is:** [Redis](https://redis.io) is a [database](https://en.wikipedia.org/wiki/Database). If you have ever wrote a single line of code, you know that storing data is an integral part of writing any software application. However, data can get so big that you cannot just store hundreds, or thousands of data records in a list in the [stack](https://en.wikipedia.org/wiki/Stack-based_memory_allocation), in code somewhere. Databases are also used so that multiple applications can access the same data without conflicting. 
+**What it is:** [Redis](https://redis.io) is a [database](https://en.wikipedia.org/wiki/Database). If you have ever written a single line of code, you know that storing data is an integral part of writing any software application. However, data can get so large that you cannot just store hundreds or thousands of data records in a list in the [stack](https://en.wikipedia.org/wiki/Stack-based_memory_allocation) in code somewhere. Databases are also used so that multiple applications can access the same data without conflicting. 
 
-So why not use just a file? Well, databases are able to juggle different requests, and process them without causing I/O errors with two processes trying to access the same persistent memory. Also, files do not offer a standardized form of data storage format, where as a database does. 
+So why not use just a file? Well, databases are able to juggle different requests and process them without causing I/O errors with two processes trying to access the same persistent memory. Also, files do not offer a standardized form of data storage format, where as a database does. 
 
 Redis is a little special. It's a non-relational database, where the data is stored in-memory. It's based on storing images through [key-value](https://en.wikipedia.org/wiki/Name–value_pair) pairs, and stores all of it in [memory](https://en.wikipedia.org/wiki/Computer_memory), rather than [persistent storage](https://en.wikipedia.org/wiki/Persistent_memory). Redis can also provide a [cache](https://en.wikipedia.org/wiki/Cache_(computing)), or data broker.
 
-I mentioned redis is non-relational. This means that the key-value pairs are not structurally linked to each other through a hierarchy. Because it is non-relational, redis is also a [no-sql](https://en.wikipedia.org/wiki/NoSQL) database. SQL is a language used to perform data querys from lots of popular *relational* databases, like MySql, Sqlite, or PostgreSQL.
+Redis is non-relational. This means that the key-value pairs are not structurally linked to each other through a hierarchy. Because it is non-relational, Redis is also a [no-sql](https://en.wikipedia.org/wiki/NoSQL) database. SQL is a language used to perform data queries from lots of popular *relational* databases, like MySql, Sqlite, or PostgreSQL.
 
-**How BU Weather Station Uses it:** The BU Weather station project uses Redis as its database for storing environmental data received from hardware. The hardware transmits this data over a radio, which is received by the broker, which is then transmitted, over a network to the server running redis, where the data is then stored as key-value pairs. 
+**How BU Weather Station Uses it:** The BU Weather Station team uses Redis as its database for storing environmental data received from hardware. The hardware transmits this data over a radio, is received by the broker, is transmitted over a network to the server running Redis, which stores the data as key-value pairs. 
 
-This data is then queried by a different service, the API, which makes the data available to other applications that want to consume it. Either way, redis is where all the different values (temperature, humidity, pressure, isRaining, etc) are stored. 
+This data is then queried by a different service, the API, which makes the data available to other applications that want to consume it. Either way, Redis is where all the different values (temperature, humidity, pressure, isRaining, etc) are stored. 
 
 
 ## KiCad:
 
 ![kicad logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/kicad.png)
 
-**What it is:** [KiCad](https://www.kicad.org) is an [ECAD](https://en.wikipedia.org/wiki/Electronic_design_automation) tool, (Electronic Computer-Aided Design) primarily used for designing circuit boards, and doing a limited amount of [simulation](https://www.kicad.org/discover/spice/). ECAD tools are perfect for when you want to upgrade from a [breadboard](https://en.wikipedia.org/wiki/Breadboard), or [perf board](https://en.wikipedia.org/wiki/Perfboard) to a [PCB (Printed Circuit Board)](https://en.wikipedia.org/wiki/Printed_circuit_board). Most ECAD tools (KiCad included) are split up into a schematic editor, and then a board editor. You use the [schematic editor](https://docs.kicad.org/8.0/en/eeschema/eeschema.html) for designing your circuit, and then the [board editor](https://docs.kicad.org/8.0/ca/pcbnew/pcbnew.html) for designing the actual board itself. 
+**What it is:** [KiCad](https://www.kicad.org) is an [ECAD](https://en.wikipedia.org/wiki/Electronic_design_automation) tool, (Electronic Computer-Aided Design) primarily used for designing circuit boards, and doing a limited amount of [simulation](https://www.kicad.org/discover/spice/). ECAD tools are perfect for upgrading from a [breadboard](https://en.wikipedia.org/wiki/Breadboard), or [perf board](https://en.wikipedia.org/wiki/Perfboard) to a [PCB (Printed Circuit Board)](https://en.wikipedia.org/wiki/Printed_circuit_board). Most ECAD tools (KiCad included) are split up into a schematic editor and a board editor. You use the [schematic editor](https://docs.kicad.org/8.0/en/eeschema/eeschema.html) for designing your circuit and the [board editor](https://docs.kicad.org/8.0/ca/pcbnew/pcbnew.html) for designing the actual board itself. 
 
-KiCad is also great for documentation, with its schematic editor. You can draw out electrical schematics with various symbols and export them to a PDF.
+KiCad is also great for documentation with its schematic editor. You can draw out electrical schematics with various symbols and export them to a PDF.
 
 > NOTE: KiCad has a really nice [third-party theme](https://draculatheme.com/kicad) from the folks that do all the Dracula themes.
 
-**How BU Weather Station Uses it:** In the future, the weather station will have an actual custom board, with all the electronics on-board and the connections in copper and fiberglass. 
+**How BU Weather Station Uses it:** In the future, the Weather Station will have an actual custom board, with all the electronics on-board and the connections in copper and fiberglass. 
 
-For now, we primarily use it for documentation, all of the circuits that are documented are drawn using KiCad.
+For now, we primarily use it for documentation. All of the circuits that are documented are drawn using KiCad.
 
 ## VirtualBox:
 
 ![virtualbox logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/virtualbox.png)
 
-**What it is:** [Oracle VM Virtualbox](https://www.virtualbox.org) is [virtualization software](https://en.wikipedia.org/wiki/Virtualization), used to run [virtual machines](https://en.wikipedia.org/wiki/Virtual_machine) on a host machine, which are used for testing software, networking, or just generally when you need another OS to test something. It works by orchestrating the hardware on your machine to run a guest virtual operating system that thinks it has its own hardware, without ever knowing that theres another OS on the same machine. It's useful if you want to test software that runs on another operating system, run a [Linux](https://en.wikipedia.org/wiki/Linux)-based server on your Windows machine, or want to play around with a different OS without uninstalling your current OS.
+**What it is:** [Oracle VM Virtualbox](https://www.virtualbox.org) is [virtualization software](https://en.wikipedia.org/wiki/Virtualization), used to run [virtual machines](https://en.wikipedia.org/wiki/Virtual_machine) on a host machine, which are used for testing software, networking, or generally when an additional OS is required to test something. It works by orchestrating the hardware on a machine to run a guest virtual operating system that thinks it has its own hardware without ever knowing that another OS is present on the same machine. It is useful if you want to test software that runs on another operating system, run a [Linux](https://en.wikipedia.org/wiki/Linux)-based server on your Windows machine, or want to play around with a different OS without uninstalling your current OS.
 
-**How BU Weather Station Uses it:** The BU Weather station uses virtualbox to run services in a testing environment, and verifying that the POSIX C/C++ software works without needing a physical Linux-based server. During demos, this is how it's recommended that you run the software. In production, it's nice to have a dedicated server (could be virtualized too).
+**How BU Weather Station Uses it:** The BU Weather station uses VirtualBox to run services in a testing environment and verifies that the POSIX C/C++ software works without needing a physical Linux-based server. During demos, this is how it is recommended that you run the software. In production, it's nice to have a dedicated server (could be virtualized too).
 
 ## Ubuntu Server
 
 ![ubuntu logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/ubuntu.png)
 
-**What it is:** [Ubuntu](https://ubuntu.com/download) is a company that makes a couple of very opular [Linux-Based operating systems](https://en.wikipedia.org/wiki/Linux): [Ubuntu-Server](https://ubuntu.com/server), and [Ubuntu-Desktop](https://ubuntu.com/desktop). Ubntu server is an operating system that can run on lots of different hardware, which comes with no desktop, and only a terminal for interaction. It's super "light," and can run on low-power hardware. 
+**What it is:** [Ubuntu](https://ubuntu.com/download) is a company that makes a couple of very popular [Linux-Based operating systems](https://en.wikipedia.org/wiki/Linux): [Ubuntu-Server](https://ubuntu.com/server), and [Ubuntu-Desktop](https://ubuntu.com/desktop). The Ubuntu server is an operating system that can run on lots of different hardware. It comes with no desktop and only a terminal for interaction, which results in it being super "light," and can run on low-power hardware. 
 
-Why would you want something like that? Well, it allows you to use less resources to run simple [web servers](https://en.wikipedia.org/wiki/Web_server). Imagine having a huge gaming PC, booted with the latest Windows 11, just to run services that need less than 500Mb of RAM, and impart nearly no CPU utilization. Its better to have a low-power server that runs a very light OS that then in turn, runs your services. 
+This allows less resources to be in use to run simple [web servers](https://en.wikipedia.org/wiki/Web_server). Imagine having a huge gaming PC booted with the latest Windows 11 and only running services that need less than 500Mb of RAM and impart nearly no CPU utilization. It is better to have a low-power server that runs a very light OS that runs your services. 
 
-This is an over-the-top example, but you get the idea. No need to have an OS that takes far more resources than the services it runs. 
+This is an over-the-top example, but the idea is still understandable. No need to have an OS that takes far more resources than the services it runs. 
 
-**How BU Weather Station Uses it:** The BU Weather station uses Ubuntu Server as the operating system on its dedicated server, virtual, or physical. And is what will continue to be officially supported in the instructions and everything else for this software suite.
+**How BU Weather Station Uses it:** The BU Weather station uses Ubuntu Server as the operating system on its dedicated server, virtual or physical. It  will continue to be officially supported in the instructions and everything else for this software suite.
 
 ## C/C++ W/ PlatformIO:
 
 ![platformio logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/platformio.png)
 
-**What it is:** For this project, we needed a way to quickly prototype and develop [firmware](https://en.wikipedia.org/wiki/Firmware) for the [ESP32 Microcontroller](https://en.wikipedia.org/wiki/ESP32). In order to accommodate those that have never written firmware before, we are using the [Arduino framework](https://www.arduino.cc/reference/en/), as its easier for beginners to enter under. Now, the Arduino framework is a poor choice for a production-deployed system like this, that would require far more control to be secure and efficient, but we, as the dev team, traded the control and quality of a micro-specific framework like [esp-idf](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html), and went to Arduino to make the project more accessible. 
+**What it is:** For this project, we needed a way to quickly prototype and develop [firmware](https://en.wikipedia.org/wiki/Firmware) for the [ESP32 Microcontroller](https://en.wikipedia.org/wiki/ESP32). For educational purposes relating to firmware, we are using the [Arduino framework](https://www.arduino.cc/reference/en/) as it is easier for beginners to enter under. Unfortunately, the Arduino framework is a poor choice for a production-deployed system like Weather Station, as it would require far more control to be secure and efficient. However, we traded the control and quality of a micro-specific framework like [esp-idf](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html) and went with Arduino in order to make the project more accessible. 
 
-Now, we are using the [PlatformIO IDE extension](https://platformio.org), integrated with VSCode. This is slightly better than the [Arduino IDE](https://www.arduino.cc/en/software) because there is better support for integrating [third party libraries](https://docs.platformio.org/en/latest/librarymanager/index.html), and is far more suited for multi-file compilation. Also, the PlatformIO extension allows users to use the tools and customizations they already have in VSCode.
+We are using the [PlatformIO IDE extension](https://platformio.org) integrated with VSCode. This is slightly better than the [Arduino IDE](https://www.arduino.cc/en/software) because there is better support for integrating [third party libraries](https://docs.platformio.org/en/latest/librarymanager/index.html) and is far more suited for multi-file compilation. Also the PlatformIO extension allows users to use the tools and customizations they already have in VSCode.
 
 **How BU Weather Station Uses it:** The BU Weather station project uses the PlatformIO IDE to write all of the firmware for the BU Weather Station within VSCode.
 
 ## POSIX-Compliant C/C++ Server/Serial Applications:
 
-**What it is:** [POSIX](https://en.wikipedia.org/wiki/POSIX) is a set of standards, set by IEEE for standard interactions for operating systems. Most of the popular Linux-based (all?) OSs implement this standard. Among other things, POSIX defines [user-space](https://en.wikipedia.org/wiki/User_space_and_kernel_space) [APIs](https://en.wikipedia.org/wiki/API) for us to use for networking, [serial](https://en.wikipedia.org/wiki/Serial_port), file manipulation, and other things. Specifically for us, we care about the serial stuff. This is very important for the broker, which communicates with the [radio](https://reyax.com/products/rylr896/) over a serial port. 
+**What it is:** [POSIX](https://en.wikipedia.org/wiki/POSIX) is a set of standards set by IEEE (Institute of Electrical and Electronics Engineers) for standard interactions for operating systems. Most of the popular Linux-based OSs implement this standard. Among other things, POSIX defines [user-space](https://en.wikipedia.org/wiki/User_space_and_kernel_space) [APIs](https://en.wikipedia.org/wiki/API) which we use for networking, [serial](https://en.wikipedia.org/wiki/Serial_port), file manipulation, and other things. Specifically, we care about the serial stuff. This is very important for the broker, which communicates with the [radio](https://reyax.com/products/rylr896/) over a serial port. 
 
-From POSIX, we use `termios` from the C standard lib, I'll let the [`man` page](https://www.man7.org/linux/man-pages/man3/termios.3.html) describe it better than I could:
+From POSIX, we use `termios` from the C standard lib. The description below is taken from the [`man` page](https://www.man7.org/linux/man-pages/man3/termios.3.html):
 
-> NOTE: The "man" page is kind of the [source of truth](https://www.man7.org/linux/man-pages/man1/man.1.html) for information on a command or operating system topic. If you want to know something, you use the command `man` in the terminal to look it up.
+> NOTE: The "man" page is essentially [source of truth](https://www.man7.org/linux/man-pages/man1/man.1.html) for information on a command or operating system topic. If you want to know something, you use the command `man` in the terminal to look it up.
 
 ```
 DESCRIPTION
@@ -210,11 +210,11 @@ Beyond the fact that this software runs on systems that are POSIX compliant (typ
 
 ![nextjs logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/nextjs.png)
 
-**What it is:** [Next.js](https://nextjs.org/docs) is a [React](https://react.dev) framework for building full [stack](https://en.wikipedia.org/wiki/Solution_stack#Full-stack_developer) web applications. Next.js also bundles tools for compiling, building, and deploying your web application. Everything developed with Next.js is written in [Typescript](https://www.typescriptlang.org)/[Javascript](https://en.wikipedia.org/wiki/JavaScript). For our project, we chose Typescript.
+**What it is:** [Next.js](https://nextjs.org/docs) is a [React](https://react.dev) framework for building full [stack](https://en.wikipedia.org/wiki/Solution_stack#Full-stack_developer) web applications. Next.js also bundles tools for compiling, building, and deploying  web applications. Everything developed with Next.js is written in [Typescript](https://www.typescriptlang.org)/[Javascript](https://en.wikipedia.org/wiki/JavaScript). The Weather Station uses Typescript.
 
-React is a Javascript framework that uses the [DOM tree](https://en.wikipedia.org/wiki/Document_Object_Model) to dynamically build the UI, Next.js puts a big wrapper around React which provides a lot more tools for developing web applications all the way from the data to the UI layer. 
+React is a Javascript framework that uses the [DOM tree](https://en.wikipedia.org/wiki/Document_Object_Model) to dynamically build the UI while Next.js puts a metaphorical wrapper around React, which in itself provides several additional tools for developing web applications from the data to the UI layer. 
 
-Next.js is useful when you want to get a web application off the ground quickly that can have portable UI components, as well as data fetching
+Next.js is useful to get a web application that can have portable UI components and data fetching off of the ground quickly and efficiently.
 
 **How BU Weather Station Uses it:** The BU Weather Station project uses Next.js as a full-stack framework for writing the web client for visualizing data from the [redis](redis.io) database. 
 
@@ -222,11 +222,11 @@ Next.js is useful when you want to get a web application off the ground quickly 
 
 ![nodejs logo](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/nodejs.png)
 
-**What it is:** [Node.js](https://nodejs.org/en) is a [runtime environment](https://en.wikipedia.org/wiki/Runtime_system) so that we can run javascript outside of the browser. Lots of APIs use Node.js with [express.js](https://en.wikipedia.org/wiki/Express.js) on the back-end to access databases and return the data through [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) as [JSON](https://en.wikipedia.org/wiki/JSON). 
+**What it is:** [Node.js](https://nodejs.org/en) is a [runtime environment](https://en.wikipedia.org/wiki/Runtime_system) that allows us to run javascript outside of the browser. Many APIs use Node.js with [express.js](https://en.wikipedia.org/wiki/Express.js) on the back-end to access databases and return the data through [HTTP requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) as [JSON](https://en.wikipedia.org/wiki/JSON). 
 
-express.js is another form of server software, kind of like Next.js. Although, express.js is mostly useful for designing [web API](https://en.wikipedia.org/wiki/Web_API) that return data somehow, without a user interface.
+express.js is another form of server software, kind of like Next.js. Although express.js is mostly useful for designing [web API](https://en.wikipedia.org/wiki/Web_API) that return data without a user interface.
 
-If you read the [redis](https://redis.io) section, you know that we have a bunch of data stored in a redis database on a server somewhere. A good way of accessing that data is making an [HTTP GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) request that returns redis data as JSON to a client.
+If you read the [redis](https://redis.io) section, you know that we have a bunch of data stored in a Redis database on a server somewhere. A good way of accessing that data is making an [HTTP GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) request that returns Redis data as JSON to a client.
 
 **How BU Weather Station Uses it:** The BU Weather Station's API is written in Javascript using Node.js with the express.js framework. The API returns data as JSON to the client.
 
@@ -234,23 +234,23 @@ If you read the [redis](https://redis.io) section, you know that we have a bunch
 
 ![esp32 micro](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/esp32.png)
 
-**What it is:** The [ESP32 Microcontroller](https://en.wikipedia.org/wiki/ESP32) is essentially a super-small, use-case-specific computer that has small memory, and a weak processor that does one thing, over and over again. [Microcontrollers](https://en.wikipedia.org/wiki/Microcontroller) in general are use-case specific devices complete with a CPU, Memory, and [Peripherals](https://electronicguidebook.com/what-are-microcontroller-peripherals/) which are used for interfacing with lower-level [ICs](https://en.wikipedia.org/wiki/Integrated_circuit), typically through [serial communication](https://en.wikipedia.org/wiki/Serial_communication). 
+**What it is:** The [ESP32 Microcontroller](https://en.wikipedia.org/wiki/ESP32) is essentially a super-small use-case-specific computer that has small memory and a weak processor that does one task repeatedly. [Microcontrollers](https://en.wikipedia.org/wiki/Microcontroller) in general are use-case specific devices complete with a CPU, Memory, and [Peripherals](https://electronicguidebook.com/what-are-microcontroller-peripherals/) which are used for interfacing with lower-level [ICs](https://en.wikipedia.org/wiki/Integrated_circuit), typically through [serial communication](https://en.wikipedia.org/wiki/Serial_communication). 
 
 > A good example of a common microcontroller is the Arduino family of Unos, Megas, and Nanos.
 
-The ESP32 microcontroller does all of this, but also has WiFi and bluetooth capabilities, which are useful for connecting [IoT](https://en.wikipedia.org/wiki/Internet_of_things) projects. This particular controller is also well-supported, and relatively cheap. 
+The ESP32 microcontroller also has WiFi and bluetooth capabilities, which are useful for connecting [IoT](https://en.wikipedia.org/wiki/Internet_of_things) projects. This particular controller is also well-supported and relatively cheap. 
 
-So, why a microcontroller? Well, we don't need a whole lot of computing power, and microcontrollers also have exposed pins called [GPIOs](https://en.wikipedia.org/wiki/General-purpose_input/output) (General Purpose In-Outs) which we can use for interacting with other Integrated Circuits. (Through digital, analog, or serial interfacing)
+A microcontroller is used because not much computing power is required and microcontrollers also have exposed pins called [GPIOs](https://en.wikipedia.org/wiki/General-purpose_input/output) (General Purpose In-Outs) which we can use for interacting with other Integrated Circuits. (Through digital, analog, or serial interfacing)
 
-**How BU Weather Station Uses it:** The BU Weather station uses its microcontroller on the weather station hardware for measuring the temperature, pressure, and humidity through the [BME280](https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/) sensor through serial via the [I2C protocol](https://en.wikipedia.org/wiki/I²C). 
+**How BU Weather Station Uses it:** The BU Weather Station uses the ESP32 microcontroller as part of the hardware for measuring the temperature, pressure, and humidity through the [BME280](https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/) sensor through serial via the [I2C protocol](https://en.wikipedia.org/wiki/I²C). 
 
-The controller also measures the voltage supplied by the light-level circuit with the [photo-resistor](https://en.wikipedia.org/wiki/Photoresistor). Also, the controller turns a status LED on and off, and writes commands to the radio to send data. 
+The controller also measures the voltage supplied by the light-level circuit with the [photo-resistor](https://en.wikipedia.org/wiki/Photoresistor), and has the controller turns a status LED on and off, which writes commands to the radio to send data. 
 
 ---
 
 # Required Knowledge
 
-Ideally, none. This document aims to give you the knowledge base you need to understand this project, or at least, give you the tools needed to seek the information out yourself. However, the weather station project covers **alot** of bases.. and here are some:
+Ideally, none. This document aims to supply the knowledge base required to understand the design of the Weather Station, or at least supply the tools needed to seek and find the information. However, the Weather Station project covers **several** of bases, and here are some:
 
 - Version control w/ git (see git software above)
 - Computer Networking
@@ -263,7 +263,7 @@ Ideally, none. This document aims to give you the knowledge base you need to und
 - Web
 - Databases (redis)
 
-The following section should try it's best to introduce you to these topics, and describe how they are being used throughout the BU Weather Station project, as well as give you tools and links to learn more about each topic on your own.
+The following section will introduce you to these topics and describe how they are being used in the BU Weather Station project, as well as supplying tools and links to learn more about each topic.
 
 ## Version Control W/ git
 
