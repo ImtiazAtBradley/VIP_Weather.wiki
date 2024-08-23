@@ -263,7 +263,7 @@ Ideally, none. This document aims to supply the knowledge base required to under
 - Web
 - Databases (redis)
 
-The following section will introduce you to these topics and describe how they are being used in the BU Weather Station project, as well as supplying tools and links to learn more about each topic.
+The following section will introduce these topics and describe how they are being used in the BU Weather Station project, as well as supplying tools and links to learn more about each topic.
 
 ## Version Control W/ git
 
@@ -276,15 +276,15 @@ Some more, external resources for learning about git:
 
 ## Networking
 
-The BU Weather station system uses multiple services, running on either one or more servers (depending on your setup). To those that have little or no experience in computer networking, how all of these different services communicate can be confusing. I will try to build all the relevant topics from the ground up. 
+The BU Weather station system uses multiple services running on either one or more servers (depending on your setup). To those that have little or no experience in computer networking, how all of these different services communicate can be confusing. An explanation is provided below.
 
 **IP Addresses**
 
-First off, all computers that have IP (Internet Protocol) compatible hardware will have an [IP address](https://en.wikipedia.org/wiki/IP_address) that uniquely identifies that computer on a particular network. A good metaphor for this would be your house number, while the network you are on is your street. 
+All computers that have IP (Internet Protocol) compatible hardware will have an [IP address](https://en.wikipedia.org/wiki/IP_address) that uniquely identifies that computer on a particular network. A good metaphor for this would be your house number, while the network you are on is your street. 
 
-IP addresses define both a network and a host address. For instance, your computer could be assigned the IP: `192.168.16.21`, with the network mask `255.255.255.0`. This means that your computer is on the network defined by: `192.168.16` with host address `21` on that network. (You can deduce which part is network and which is host form the network mask). In another example, if I have the IP address `10.0.0.102` and the network mask `255.0.0.0`, then your computer is on the network defined by: `10` with host address `0.0.102` on that network.
+IP addresses define both a network and a host address. For instance, your computer could be assigned the IP: `192.168.16.21`, with the network mask `255.255.255.0`. This means that your computer is on the network defined by: `192.168.16` with host address `21` on that network. (You can deduce which part is network and which is host form the network mask). In another example, if you have the IP address `10.0.0.102` and the network mask `255.0.0.0`, then your computer is on the network defined by: `10` with host address `0.0.102` on that network.
 
-This is similar to our mail metaphor. Your street can be the "network" part of the address, and your house number the "host" part of the address. Your mail man needs both to deliver mail to the correct house. Notice that: some computer networks need more "subnets" (streets) than "hosts" (houses), and other networks need more "hosts" (houses) than "subnets" (streets).
+This is similar to our mail metaphor. Your street can be the "network" part of the address, and your house number the "host" part of the address. Your mail man needs both to deliver mail to the correct house. Notice that some computer networks need more "subnets" (streets) than "hosts" (houses), and other networks need more "hosts" (houses) than "subnets" (streets).
 
 > The important take-away from this is that every computer on a network has an IP address, and that IP address describes both a subnet, and a host address, which is how the "mail" (packets) of the internet are transferred in and across networks.
 
@@ -294,32 +294,32 @@ This is similar to our mail metaphor. Your street can be the "network" part of t
 
 **Servers**
 
-Furthermore, I would like to explain what a "[server](https://en.wikipedia.org/wiki/Server_(computing))" is. A server is a computer, connected to the internet, that gives back information (or "serves" it) to other computers on a reachable network which are requesting that information. For instance, your web browser may ask Google's servers for the text files to draw www.google.com. The google computers then "serve" your computer with that information. 
+Furthermore, here is an explanation of a "[server](https://en.wikipedia.org/wiki/Server_(computing))". A server is a computer connected to the internet that gives back information (or "serves" it) to other computers on a reachable network which are requesting that information. For instance, your web browser may ask Google's servers for the text files to draw www.google.com. The Google computers then "serve" your computer with that information. 
 
-Next, I would like to point out: I am going to use the word **server(s)** to describe the physical computer that is running software, and **service(s)** as the software that is responsible for processing incoming network requests, running on those server(s). But note that the word "server" is typically used inter-changeably to describe both the physical computer, and software that is processing network requests.
+In this document, the word **server(s)** is used to describe the physical computer that is running software, and **service(s)** is used to describe the software that is responsible for processing incoming network requests, running on those server(s). But note that the word "server" is typically used inter-changeably to describe both the physical computer and software that is processing network requests.
 
-Servers and your computer both have IP addresses. Your computer, if it knows a server's address, can send network packets too it. That is pretty much that! The BU Weather station uses servers for this purpose, to send data to and from various computers that all share a network, or are otherwise reachable on that network. Later in this document, we will go into more specific detail on what services are doing what, and what data is available publicly by clients, and what is internal. 
+Servers and your computer both have IP addresses. Your computer, if it knows a server's address, can send network packets too it. The BU Weather station uses servers for this purpose, to send data to and from various computers that all share a network, or are otherwise reachable on that network. Later in this document, we will go into more specific detail on which services are performing certain tasks, which data is available publicly by clients, and the internals. 
 
 ![servers working](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/servers-transfering.gif)
 > [image credit](https://giffiles.alphacoders.com/276/2767.gif)
 
-> Note there are some more advanced things going on to ensure that the Bradley University network can connect to the BU Weather Station server, but that will all be documented somewhere when the time is appropriate, and for those that have the knowledge/experience to use it.
+> Note there are some more advanced things going on to ensure that the Bradley University network can connect to the BU Weather Station server. For those that have the knowledge and/or experience to use it, the advanced functions will be documented when the time is appropriate.
 
 ## Basic Circuits
 
-The BU Weather station does not have any complicated electrical circuits present on the system, most of the hard work is done by [IC](https://en.wikipedia.org/wiki/Integrated_circuit)s we are interfacing with, or by the [microcontroller](https://en.wikipedia.org/wiki/Microcontroller) itself with its on board [ADCs](https://en.wikipedia.org/wiki/Analog-to-digital_converter). However, it is still important to grasp the basics of things like voltage, current, [Ohms law](https://en.wikipedia.org/wiki/Ohm%27s_law), and whatnot to make sure that you do not harm any equipment, or short ICs out.
+The BU Weather station does not have any complicated electrical circuits present on the system. Most of the hard work is done by [IC](https://en.wikipedia.org/wiki/Integrated_circuit)s we are interfacing with or by the [microcontroller](https://en.wikipedia.org/wiki/Microcontroller) itself with its on board [ADCs](https://en.wikipedia.org/wiki/Analog-to-digital_converter). However, it is still important to grasp the basics, including voltage, current, and [Ohms law](https://en.wikipedia.org/wiki/Ohm%27s_law), among others, in order to ensure equipment is not damaged in the process, or that the ICs are not shorted. 
 
-It is expected, as electrical engineering students, that you are familiar with this stuff. (If you are not a EE student maintaining this project, maybe expand this section)
+It is expected as electrical engineering students that you are familiar with the topics listed above. (If you are not a EE student maintaining this project, maybe expand this section)
 
 ## Radio Communication
 
-The BU Weather station needs a way to communicate with a broker, that can forward the data to the [database](https://en.wikipedia.org/wiki/Database) and services that need it. This is where the [radio communication](https://en.wikipedia.org/wiki/Radio) comes in. There is a whole wiki page explaining why we did not use WiFi or bluetooth, linked [here](https://github.com/ImtiazAtBradley/VIP_Weather/wiki/ESP32-Rf-Range)
+The BU Weather station needs a way to communicate with a broker that can forward the data to the [database](https://en.wikipedia.org/wiki/Database) and services that need it. This is where the [radio communication](https://en.wikipedia.org/wiki/Radio) comes in. There is a whole wiki page explaining why we did not use WiFi or Bluetooth, linked [here](https://github.com/ImtiazAtBradley/VIP_Weather/wiki/ESP32-Rf-Range).
 
 **Antennas**
 
-Understanding the basics of how an [antenna](https://en.wikipedia.org/wiki/Antenna_(radio)) works is paramount to understanding radio communication. Now, [RF engineering](https://en.wikipedia.org/wiki/Radio-frequency_engineering) (Radio Frequency Engineering) is a whole beast in and of itself, and I am going to do my best so summarize and simplify a very, **very** complex field:
+Understanding the basics of how an [antenna](https://en.wikipedia.org/wiki/Antenna_(radio)) works is paramount to understanding radio communication. [RF engineering](https://en.wikipedia.org/wiki/Radio-frequency_engineering) (Radio Frequency Engineering) is an extraordinarily vast and complex field. A simplified summary is provided below. 
 
-Antennas are nothing more than a wire that is designed to resonate at a certain frequency (and a small range around it), kind of like a tuning fork. Just instead of pressure waves, the antenna "wiggles" the electrons around it, creating a propagating electro-magnetic field (seen below). Note that for our antenna, we are running at 915MHz, which is part of the [ISM](https://en.wikipedia.org/wiki/ISM_radio_band) (Industrial Scientific and Medical) band, as allocated by the [FCC](https://en.wikipedia.org/wiki/Federal_Communications_Commission)
+An antenna is simply a wire that is designed to resonate at a certain frequency (and a small range around it), similar of like a tuning fork. However, instead of pressure waves, the antenna "wiggles" the electrons around it, creating a propagating electro-magnetic field (seen below). Note that our antenna is running at 915MHz, which is part of the [ISM](https://en.wikipedia.org/wiki/ISM_radio_band) (Industrial Scientific and Medical) band, as allocated by the [FCC](https://en.wikipedia.org/wiki/Federal_Communications_Commission)
 
 ![dipole antenna](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/dipole-antenna.gif)
 
@@ -329,54 +329,54 @@ Antennas are nothing more than a wire that is designed to resonate at a certain 
 
 Antennas convert alternating electric current to [electro-magnetic](https://en.wikipedia.org/wiki/Electromagnetic_radiation) waves, and vice-versa, allowing us to receive signals from them. Eventually, the antenna signal is converted to/from a [digital signal](https://en.wikipedia.org/wiki/Digital_signal) (either *on* or *off*) that software then works with. Luckily for us, we do not need to familiarize ourselves with the details of "how" the antenna actually turns on, off, or what frequency it is transmitting at. 
 
-All we care about is we have data, and we want to send it over the antenna. This is where choosing a physical layer matters, as well as the supporting circuitry to run it. This leads us into the next section.
+All we care about is obtaining the data and sending it over the antenna. This is where choosing a physical layer matters as well as the supporting circuitry to run it.
 
 **Physical Layer/LoRa**
 
-A "[Physical layer](https://en.wikipedia.org/wiki/Physical_layer)" is the term the cool kids use to describe the logic which determines *how* information is transferred over a physical medium. This is similar to language, we all define how we talk to each other and agree upon it, so everyone that speaks English can understand each other. For our 915Mhz radio, we'll pick the [LoRa](https://en.wikipedia.org/wiki/LoRa) proprietary physical layer, developed by [Semtech](https://www.semtech.com/lora/) to transfer our data over an antenna. 
+A "[Physical layer](https://en.wikipedia.org/wiki/Physical_layer)" is a term used to describe the logic which determines *how* information is transferred over a physical medium. This is similar to language: we define how we talk to each other and agree upon it so everyone that speaks English can understand each other. For our 915Mhz radio, we'll pick the [LoRa](https://en.wikipedia.org/wiki/LoRa) proprietary physical layer, developed by [Semtech](https://www.semtech.com/lora/) to transfer our data over an antenna. 
 
-You can think about it this way: We want to send the text: "HELLO" over our radio. This translates to: `01001000 01000101 01001100 01001100 01001111` in ASCII encoding. With a LoRa module like the [RFM95](https://www.sparkfun.com/products/18085), we just send that string of bits, and it handles all the transmitting and receiving for us. 
+Think about it this way: We want to send the text "HELLO" over our radio. This translates to: `01001000 01000101 01001100 01001100 01001111` in ASCII encoding. With a LoRa module like the [RFM95](https://www.sparkfun.com/products/18085), we send that string of bits and it handles all the transmitting and receiving for us. 
 
-In laymen's terms, we say: "Hey, LoRa, we need you to send `01001000 01000101 01001100 01001100 01001111`." and LoRa says: "Well ok, I'll do that." We do not have to worry about how that data is transferred at all, or how the antenna actually behaves.
+In Laymen's Terms, we say: "Hey, LoRa, we need you to send `01001000 01000101 01001100 01001100 01001111`." and LoRa says: "Well ok, I'll do that." We do not have to worry about how that data is transferred at all or how the antenna actually behaves.
 
 **Data Transmission**
 
-LoRa transmits data over the antenna through a process called CSS ([Chirp Spread Spectrum](https://en.wikipedia.org/wiki/Chirp_spread_spectrum)) where 1's and 0's are represented by "up-chirps" and "down-chirps" in frequency. 
+LoRa transmits data over the antenna through a process called CSS ([Chirp Spread Spectrum](https://en.wikipedia.org/wiki/Chirp_spread_spectrum)), where 1's and 0's are represented by "up-chirps" and "down-chirps" in frequency. 
 
 ![chirps galore](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/css.png)
 
 > [image credit](https://raw.githubusercontent.com/ttulka/blog-assets/master/lora-spreading-factor-explained/lora-chirps.png)
 
-LoRa uses a combination of these chirps in a cool way to transmit our binary data over the air to a receiver.
+LoRa uses a combination of these chirps to transmit our binary data over the air to a receiver.
 
 **Important Pointers:**
 
-- Try to make sure your antennas are oriented the same way, if one is vertical, make the other one vertical
-- Be mindful of how much power you are using, and how long you are transmitting. You are operating on open airspace, and should be considerate of others.
-- Review the FCC rules regarding the ISM band
+- Try to make sure your antennas are oriented the same way. If one is vertical, the other one should be vertical as well, and vice versa.
+- Be mindful of how much power you are using and how long you are transmitting. You are operating inside open airspace and should be considerate of others.
+- Review the FCC rules regarding the ISM band.
 
 ## Microcontrollers
 
 ![uno r3](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/unor3.jpg)
 
-[Microcontrollers](https://en.wikipedia.org/wiki/Microcontroller) are an integral part of many projects that require some level of computer processing, or interfacing with external [IC](https://en.wikipedia.org/wiki/Integrated_circuit)s. 
+[Microcontrollers](https://en.wikipedia.org/wiki/Microcontroller) are an integral part of many projects that require some level of computer processing or interfacing with external [IC](https://en.wikipedia.org/wiki/Integrated_circuit)s. 
 
-If you are not familiar, microcontrollers are a sort of dumbed-down computer on a single integrated circuit, and have more pins available for interfacing with ICs, built-in CPU, memory, and storage, and lots of different [peripherals](https://en.wikipedia.org/wiki/Peripheral) for performing common hardware tasks. Microcontrollers are fantastic at doing one small thing, over and over again, typically running very close to hardware, and don't have the type of computing power your laptop or home PC would have, and are *very* low-cost.
+Microcontrollers are essentially a dumbed-down computer on a single integrated circuit, while also having more pins available for interfacing with ICs, built-in CPU, memory, and storage, and several different [peripherals](https://en.wikipedia.org/wiki/Peripheral) for performing common hardware tasks. Microcontrollers are fantastic at performing a single task repeatedly. They typically run very close to hardware, don't have the type of computing power your laptop or home PC would have, and are *very* low-cost.
 
-Some examples of microcontrollers you might be familiar with already are: the [Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3/), the [ESP32](https://en.wikipedia.org/wiki/ESP32) family (used in this project), the [STM32](https://en.wikipedia.org/wiki/STM32), etc. These are all microcontrollers that are common in the hobbyist space for building things. 
+Some examples of popular microcontrollers are: the [Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3/), the [ESP32](https://en.wikipedia.org/wiki/ESP32) family (used in the Weather Station), the [STM32](https://en.wikipedia.org/wiki/STM32), etc. These are all microcontrollers that are common in the hobbyist space. 
 
 **Peripherals/GPIO**
 
-Peripherals & [GPIO](https://en.wikipedia.org/wiki/General-purpose_input/output) are by far, the most important part of a microcontroller, and what set them apart from [microprocessors](https://en.wikipedia.org/wiki/Microprocessor), which are purely used for processing data (microprocessors also usually don't have memory and storage built in). 
+Peripherals & [GPIO](https://en.wikipedia.org/wiki/General-purpose_input/output) are by far the most important part of a microcontroller. They are what set microcontrollers apart from [microprocessors](https://en.wikipedia.org/wiki/Microprocessor), which are purely used for processing data (microprocessors also usually don't have memory and storage built in). 
 
 Some common peripherals include:
 
-- Timers -> Is quite literally, a timer. Except it works on far smaller scales than your average egg timer on the kitchen stove
+- Timers -> Is a timer. Except it works on far smaller scales than something like the average egg timer 
 - [PWM](https://en.wikipedia.org/wiki/Pulse-width_modulation) -> Pulse-Width-Modulation, for generating variable duty-cycle square waves
 - [ADCs](https://en.wikipedia.org/wiki/Analog-to-digital_converter) -> for reading voltages and representing them as numbers in memory
 - [Serial communication](https://en.wikipedia.org/wiki/Serial_communication) -> I2C, SPI, CAN, etc. for communication between the microcontroller and other Integrated Circuits
 
-GPIO is the: General Purpose In/Out, and is used to read/write digital signals (on/off). You can imagine how useful this is. GPIO pins perform actions like turning a relay on/off, or switching an LED on/off.
+GPIO is the General Purpose In/Out and is used to read/write digital signals (on/off), which is incredibly useful. GPIO pins perform actions like switching a relay or an LED on/off.
 
 You can see some of these in the block diagram below of an ESP32-S2 microcontroller with WiFi and Bluetooth capabilities
 
@@ -386,68 +386,68 @@ You can see some of these in the block diagram below of an ESP32-S2 microcontrol
 
 **When are Microcontrollers Appropriate**
 
-Microcontrollers work best in environments that need to perform a task that doesn't involve a whole lot of computing power, and typically entails interfacing with hardware through one of the microcontroller's available peripherals. They also work best for designs where a PC or SBC ([single board computer](https://en.wikipedia.org/wiki/Single-board_computer)) with a microprocessor would be more than over-kill for processing power, and you need more I/O. Microcontrollers are also very low-cost, making them easily accessible in cheap products, where a more powerful computer could cost far more. 
+Microcontrollers work best in environments that need to perform a task that doesn't involve a whole lot of computing power and typically entail interfacing with hardware through one of the microcontroller's available peripherals. They also work best for designs where a PC or SBC ([single board computer](https://en.wikipedia.org/wiki/Single-board_computer)) with a microprocessor would be over-kill for processing power and you need more I/O. Microcontrollers are also very low-cost, making them easily accessible in cheap products, where a more powerful computer could cost far more. 
 
-It may be best to give some examples for when a microcontroller, or other option is more appropriate:
+Here are some examples for when a microcontroller or a different option is more appropriate:
 
-- Running a website that you designed yourself, where users can access it -> **PC/SBC**
+- Running a website that you designed yourself and is accessible by users -> **PC/SBC**
 - Turning an LED on/off through WiFi -> **Microcontroller**
 - Communicating with a temperature sensor and showing those results on a LCD screen -> **Microcontroller**
 - Running a database and API to fetch environment data from -> **PC/SBC**
-- Writing a serial-interface that connects to a radio, which posts data to an IP network that contains a database -> **PC/SBC**
-- Bridging connection from a PC to a low-level device, like a motor driver through GPIO -> **Microcontroller**
+- Writing a serial-interface that connects to a radio which posts data to an IP network that contains a database -> **PC/SBC**
+- Bridging connection from a PC to a low-level device, such as a motor driver through GPIO -> **Microcontroller**
 
 ## Embedded Software
 
-"*Embedded Software*" refers to the executable programs that runs on the various hardware systems we run, that is specific to that hardware.
+"*Embedded Software*" refers to the executable programs that run on the various hardware systems we use, while also being specific to that hardware.
 
-Typically, [embedded software](https://en.wikipedia.org/wiki/Embedded_software) runs in a resource-constrained (low memory, low power, low processing power) environments, and may not run on top of an [operating system](https://en.wikipedia.org/wiki/Operating_system) (we call this "bare metal"). When embedded software does run on top of an operating system, it is typically a [real-time operating system](https://en.wikipedia.org/wiki/Real-time_operating_system) like [FreeRTOS](https://en.wikipedia.org/wiki/FreeRTOS) or [Zephyr](https://en.wikipedia.org/wiki/Zephyr_(operating_system)). Also, you may see embedded software targeting a fully-fledged OS like a [linux](https://en.wikipedia.org/wiki/Linux)-based OSs. Embedded targets typically have limited user-interface options. You will not typically see a [GUI](https://en.wikipedia.org/wiki/Graphical_user_interface) attached to lower-level embedded software (like a program that controls a motor depending on if a button is pressed) like you would see with desktop software that you interact with.
+Typically, [embedded software](https://en.wikipedia.org/wiki/Embedded_software) runs in a resource-constrained (low memory, low power, low processing power) environment and may not run on top of an [operating system](https://en.wikipedia.org/wiki/Operating_system) (we call this "bare metal"). When embedded software does run on top of an operating system, it is typically a [real-time operating system](https://en.wikipedia.org/wiki/Real-time_operating_system) like [FreeRTOS](https://en.wikipedia.org/wiki/FreeRTOS) or [Zephyr](https://en.wikipedia.org/wiki/Zephyr_(operating_system)). Also, embedded software is used for targeting a fully-fledged OS like a [linux](https://en.wikipedia.org/wiki/Linux)-based OSs. Embedded targets typically have limited user-interface options. You will not typically see a [GUI](https://en.wikipedia.org/wiki/Graphical_user_interface) attached to lower-level embedded software (like a program that controls a motor depending on if a button is pressed) like you would see with desktop software that you interact with.
 
 > The ESP32 uses FreeRTOS under the hood by default.
 
-Usually, we use C/C++ programming languages to write embedded software, but this depends on the tool set the manufacturer of the target you are writing for gives you. For instance, Arduino UNO development boards that are sporting the [ATMega](https://en.wikipedia.org/wiki/ATmega328) microcontrollers typically use the Arduino Framework to write embedded software, and do not run with a RTOS. However, you are free to bypass this and use [Microchip Studio from Microchip](https://www.microchip.com/en-us/tools-resources/develop/microchip-studio) (the manufacturer of these microcontrollers) to use their tool set for writing software.
+Usually, we use C/C++ programming languages to write embedded software, but this depends on the tool set the manufacturer of the target you are writing for gives you. For instance, Arduino UNO development boards that are sporting the [ATMega](https://en.wikipedia.org/wiki/ATmega328) microcontrollers typically use the Arduino Framework to write embedded software and do not run with a RTOS. However, you are free to bypass this and use [Microchip Studio from Microchip](https://www.microchip.com/en-us/tools-resources/develop/microchip-studio) (the manufacturer of these microcontrollers) to use their tool set for writing software.
 
-This is a pretty big topic to cover, and I hope this is a good overview. The main take-aways are this:
+This is a large topic to cover. Here are the main take-aways:
 
 - When writing embedded software, it is usually for a low-resource environment.
-- Typically, you'll be interacting with hardware directly
-- You most likely will not have an operating system available to you
-- You will probably be targeting a microcontroller.
+- Direct interactions with hardware are typical 
+- Most likely, an operating system will not be available
+- You will probably be targeting a microcontroller
 - Typically C/C++
 
-> Yes, embedded firmware targets a lot more than microcontrollers, but for the entry-level learner that will find use in this information, it is probably a micro
+> Yes, embedded firmware targets a lot more than microcontrollers, but for the entry-level learner, it is probably a microcontroller.
 
 ## Server-Side Software
 
-"*Server-Side*" software is a bit of a category I am making up myself. This is because it is not quite application software, but it is certainly not embedded software. So, with that being said, "Server-Side" software typically runs on a [server](https://en.wikipedia.org/wiki/Server_(computing)), meant to respond to network requests (surprising, right?).
+"*Server-Side*" software is a somewhat made-up category. This is because it is not quite application software, but it is certainly not embedded software. With that being said, "Server-Side" software typically runs on a [server](https://en.wikipedia.org/wiki/Server_(computing)) meant to respond to network requests.
 
-Unlike embedded software, server-side software (in my opinion) is typically written for higher-order computers that are running a full-featured operating system (windows, MacOS, linux, etc). The operating systems server software runs on typically gives the software the tools to do it's job, like network access and a file system.
+Unlike embedded software, server-side software is typically written for higher-order computers that are running a full-featured operating system (windows, MacOS, linux, etc). The operating systems server software runs on typically give the software the tools to do its job, such as network access and a file system.
 
 Think about it this way: In embedded software, you're given a live chicken, and are asked to bake a cake. Writing server software targeting an OS on a higher order computer is like having access to a grocery store for the same task. More access to tools, but the trade-off is less hardware control, and more resources needed to run software that may have the same function. 
 
-> I'm using the term "server" here in this section to reference both the hardware, and the software. 
+> The term "server" is used in this section to reference both the hardware and the software. 
 
-> Yes, embedded systems are perfectly capable of hosting "servers," however I think that it is important to talk about what back-end software might look like on a micro, and what it might look like on higher-order computers, and the distinctions between the two. 
+> Yes, embedded systems are perfectly capable of hosting "servers," however it is important to talk about what back-end software might look like on a microcontroller, what it might look like on higher-order computers, and the distinctions between the two. 
 
 **Purpose**
 
 Typically, server software is designed to respond to incoming network requests from [clients](https://en.wikipedia.org/wiki/Client_(computing)). This could be all the way from a simple script that sends a pre-defined packet upon request to a port, to a fully-fledged [REST api](https://restfulapi.net) or web app that clients have a continuous connection to.
 
-Regardless of the complexity, the purpose is the same: serve data to other computers, and process information coming from others. 
+Regardless of the complexity, the purpose is the same: serve data to other computers and process information coming from others. 
 
-For example, the BU weather station includes a couple pieces of server software for providing a web client, and an [API](https://en.wikipedia.org/wiki/API). Both of which have the primary job of fetching local data, and talking to clients through the network. 
+For example, the BU Weather Station includes a couple pieces of server software for providing a web client, and an [API](https://en.wikipedia.org/wiki/API), both of which have the primary job of fetching local data and talking to clients through the network. 
 
 **Languages**
 
-You have many more choices in languages when it comes to Server-side software, because of the presence of the operating system. As long as you have not written your own flavor of unixy OS, you are probably working in an environment that run-times support: like Node.js and Python. This gives you access to higher-level languages.
+There are many language when it comes to Server-side software because of the presence of the operating system. As long as you have not written your own flavor of unixy OS, you are probably working in an environment that run-times support, like Node.js and Python. This gives you access to higher-level languages.
 
-Typically, servers that need to be very fast are written in C/C++ for performance reasons. While other servers that do not need to be that quick, can use a higher-level language, like Python or Javascript. 
+Typically, servers that need to be very fast are written in C/C++ for performance reasons, while other servers that do not need the same level of efficiency can use a higher-level language, like Python or Javascript. 
 
-The choice of "which language" is also up to the requirements of the server itself. For instance, the weather station has an API server, written in Javascript because it does not handle that many requests and does not need to be very fast. The weather station also sports a broker, that is kind of like a server in the way it runs in the background in the OS [user-space](https://en.wikipedia.org/wiki/User_space_and_kernel_space), just without external access and is written in C/C++.
+The choice of "which language" is also up to the requirements of the server itself. For instance, the Weather Station has an API server written in Javascript because it does not handle many requests and does not need to be very fast. The Weather Station also sports a broker that serves kind of like a server because of the way it runs in the background in the OS [user-space](https://en.wikipedia.org/wiki/User_space_and_kernel_space), just without external access and is written in C/C++.
 
 **Take-aways**
 
-Overall, just understand the differences between embedded, server, and application software (generally):
+Overall, understanding the differences between embedded, server, and application software (generally) is important:
 
 | Embedded | Server | Application |
 | --- | --- | --- |
@@ -459,23 +459,23 @@ Overall, just understand the differences between embedded, server, and applicati
 
 ## APIs
 
-[API](https://en.wikipedia.org/wiki/User_space_and_kernel_space) stands for (Application Programming Interface) and can mean a couple of different things. Long story short: APIs expose a way for your code to retrieve information from other code, or perform some action outside of your current code-base. Examples of this could be: reading content from a file, or accessing the network interface to send data.
+[API](https://en.wikipedia.org/wiki/User_space_and_kernel_space) stands for (Application Programming Interface) and can mean a couple of different things. In summary, APIs expose a way for code to retrieve information from other code or to perform some action outside of your current code-base. Examples of this include reading content from a file or accessing the network interface to send data.
 
-For instance, the <fcntl.h> header for C, which contains functions for file operations. For instance, you can open a file using the function `open()`. We would consider the publicly-exposed functions for us to use the "API." Because it gives our **Application** a **Interface** that we can use to **Program** the behavior of our software.
+For instance, the <fcntl.h> header for C, which contains functions for file operations, and allows you to open a file using the function `open()`. We would consider the publicly-exposed functions for us to use the "API" because it gives our **Application** an **Interface** that we can use to **Program** the behavior of our software.
 
-Now, when we say "an API" sometimes, we are referring to a *very* specific [type of API](https://en.wikipedia.org/wiki/Web_API), a web-hosted server that will respond to request for data or actions in some standardized format.
+Now, when we use the term an "API", we are referring to a *very* specific [type of API](https://en.wikipedia.org/wiki/Web_API), that being a web-hosted server that will respond to requests for data or actions in some standardized format.
 
-To give you a kind of distinction for these two, I'll give some examples:
+To give you a kind of distinction for these two, here are some examples:
 
-If I were to say something like "use the [POSIX](https://en.wikipedia.org/wiki/POSIX) networking APIs to write this" I mean using the API exposed by a library for network programming
+If you were to say something like "use the [POSIX](https://en.wikipedia.org/wiki/POSIX) networking APIs to write this", you are asking to use the API exposed by a library for network programming.
 
-If I were to say: "Make a call to the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) for data" I mean an API in the web sense.
+If you were to say: "Make a call to the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) for data" you are asking for an API in the web sense.
 
-I think this distinction is important, because it can be confusing the first time you learn the term "API."
+This distinction is important and can be confusing for beginners. 
 
 **In Web Development**
 
-An API in web development is typically referencing a RESTful API that you can retrieve data from, or set data to. For instance, if you make a HTTP GET request to the JSON test api https://jsonplaceholder.typicode.com/posts/1 you get the data:
+An API in web development is typically referencing a RESTful API that can retrieve data from or set data to. For instance, if you make a HTTP GET request to the JSON test API https://jsonplaceholder.typicode.com/posts/1 , you get the data:
 
 ```JSON
 {
@@ -486,30 +486,30 @@ An API in web development is typically referencing a RESTful API that you can re
 }
 ```
 
-This is what some people may refer to as just an "API" generically.
+In general, this is what some may refer to as just an "API".
 
 **Take-Aways:**
 
-- Generally, an API is an interface that exposes code so your code can interact with it
+- Generally, an API is an interface that exposes code so it can interact with the API
 - Sometimes, the term "API" is generically referencing a web-hosted RESTful API that returns data
 
-This distinction is important because the BU Weather Station works with both.
+This distinction is primarily important for us because the BU Weather Station works with both.
 
 ## Databases
 
-[Databases](https://en.wikipedia.org/wiki/Database) are exactly what they sound like, they are programs that help manage storing data, and requesting that data. The "redis" section above does a good job of giving an overview of why databases are important. I'll expand on that knowledge here, so read that section first.
+[Databases](https://en.wikipedia.org/wiki/Database) are programs that help manage storing and requesting data. The Redis section above provides an overview of why databases are important. That knowledge is expanded upon here.
 
 Databases come in two main groups: **[relational](https://en.wikipedia.org/wiki/Relational_database)** and **[non-relational](https://en.wikipedia.org/wiki/NoSQL)**.
 
-**Relational Databases** are databases that store data in structured tables, that can link to one-another depending on the data the rows in those tables contain. Relational databases typically have strict formats for their data that is defined right off the bat. A good example would be an application that needs a database to store users and their online orders. Each user row in the users table will have a list of orders that will *relate* to other rows in the "orders" table. You can see how structured data can be useful
+**Relational Databases** are databases that store data in structured tables that can link to one-another depending on the data the rows in those tables contain. Relational databases typically have strict formats for their data that are defined instantly. An example would be an application that needs a database to store users and their online orders. Each user row in the users table will have a list of orders that will *relate* to other rows in the "orders" table. This is how structured data are useful.
 
-**Non-Relational** databases store data in a format where the data you enter does not relate to other data records that are saved to that database. If the records you save are related to each other, it is not nearly as intimately as relational databases. Essentially, non-relational databases are a goose on the loose free-for-all to store data however and wherever you want. This is useful for projects where you do not necessarily care about how the data is stored, just that it *is* stored, and you can access it.
+**Non-Relational** databases store data in a format where the entered data does not relate to other data records that are saved to that database. If the saved records are related to each other, it is not nearly as intimately as relational databases. Essentially, non-relational databases are a goose on the loose free-for-all to store data however and wherever you want. This is useful for projects where you do not necessarily care about how the data is stored, just that it *is* stored and you can access it.
 
-Non-Relational databases are useful for storing data that does not relate to each other
+Non-Relational databases are useful for storing data that does not relate to each other.
 
 **How They Run**
 
-Typically, you have to install the database software, and then start the service on your machine, which you can then access using one of the methods described below.
+Typically, you have to install the database software then start the service on your machine, which can be accessed using one of the methods described below.
 
 For instance, a Redis install includes a server that you must run in order to access the database.
 
@@ -517,11 +517,11 @@ For instance, a Redis install includes a server that you must run in order to ac
 
 *CLI clients*
 
-Most databases come with a [CLI](https://en.wikipedia.org/wiki/Command-line_interface) client that you can use through your OSs terminal to manipulate the databases (format the data, add data, request data). You will typically use the CLI for things like administration and testing, but is not how you would typically access the data from your code.
+Most databases come with a [CLI](https://en.wikipedia.org/wiki/Command-line_interface) client that can be used through an OSs terminal to manipulate the databases (format the data, add data, request data). You will typically use the CLI for things like administration and testing, but is not how you would normally access the data from your code.
 
 *APIs/Clients*
 
-Pretty much all databases that you will use will come with several options for different programming language clients. These clients is how you access the data contained in your database. These "clients" are just libraries that were written by the people that wrote the databases that give you the ability to access them from your code.
+Pretty much all databases that are commonly used come with several options for different programming language clients. These clients are how you access the data contained in a database and include the libraries that were written by the people that created the databases that also include the ability to access them from your code.
 
 # Instruction n stuff here
 
