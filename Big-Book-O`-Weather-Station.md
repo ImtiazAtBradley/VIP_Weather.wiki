@@ -545,53 +545,53 @@ Split this and the previous 2 sections into:
 
 # Technical Overview
 
-The following sections of this document are meant to go into detail about the various parts of the BU Weather Station project and how they work. I'll start off with a quick block diagram, and work into some design decisions, as well as some detailed documentation on the software portions of this project.
+The following sections of this document go into detail about the various parts of the BU Weather Station project and how they function. We will cover a quick block diagram, work into some design decisions, as well as some detailed documentation on the software portions of this project.
 
 ## Block Diagram/Overview
 
-The "BU Weather Station" project is comprised of a few distinct sets of hardware and software. First off, the weather station is split up hardware-wise into the weather station hardware, and the server hardware. The weather station hardware runs the firmware, while the server-side hardware hosts the broker, database, API, and front-end web server.  
+The "BU Weather Station" project is comprised of a few distinct sets of hardware and software. First off, the Weather Station is split up hardware-wise into the Weather Station hardware and the server hardware. The Weather Station hardware runs the firmware while the server-side hardware hosts the broker, database, API, and front-end web server.  
 
-> The term "front-end" I'm using here describes the portion of the software that handles direct user interaction: Users navigating to the webserver, and being served with a graphical interface that displays the data (in the form of the website)
+> The term "front-end" used here describes the portion of the software that handles direct user interaction, that being users navigating to the webserver and being served with a graphical interface that displays the data (in the form of the website).
 
-You can see how this is all split up in this block diagram:
+You can see how this is all split up in the provided block diagram:
 
 ![Block Diagram](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/weather-station-block.png)
 
-The firmware communicates with a LoRa radio that operates on the 915MHz band, which transmits frames from the weather station to the broker which is hosted on the server software (that is somehow attached to another radio through a serial connection)
+The firmware communicates with a LoRa radio that operates on the 915MHz band which transmits frames from the weather station to the broker, which itself is hosted on the server software (that is somehow attached to another radio through a serial connection).
 
-Users can then request data from the API, running on the server. The server will return data formatted as JSON.
+Users can then request data from the API running on the server. The server will return data formatted as JSON.
 
 TODO: INSERT SAMPLE HERE
 
-Then, users can access a user interface from a web server running on the server hardware. Users navigate to the server on the network, and can go to the website to be presented with this interface: 
+Users can then access a user interface from a web server running on the server hardware. Users navigate to the server on the network and go to the website to be presented with this interface: 
 
 ![Weather Station Website](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/weather-station-website.png)
 
 ## Why LoRa (915Mhz) Radio? 
 
-So, what is LoRa, and why did we choose it as the physical layer radio communication between the weather station, and the broker?
+What is LoRa, why did we choose it as the physical layer radio communication between the weather station, and what is the broker?
 
 **What is LoRa?**
 
-LoRa is a wireless, proprietary radio physical layer developed by Semtech for long range RF transmission. (Multiple miles of range in line-of-sight) LoRa is able to achieve such long range through methods like a lower receiver sensitivity, and a smart implementation of Chirp Spread Spectrum (CSS).
+LoRa is a wireless, proprietary radio physical layer developed by Semtech for long range RF transmission. (Multiple miles of range in line-of-sight) LoRa is able to achieve such long range through methods like a lower receiver sensitivity and a smart implementation of Chirp Spread Spectrum (CSS).
 
 **Why We Chose LoRa**
 
-Really, the only requirement for the communication between the weather station and the broker is that the communication must be wireless, and reach far enough we can put the weather station really anywhere on campus. With that being said, the first two wireless communication methods that would come to mind are Bluetooth and WiFi (which both run on 2.4GHz)
+For our purposes, the only requirement for the communication between the Weather Station and the broker is that the communication must be wireless and reach far enough so we can put the Weather Station essentially anywhere on campus. With that being said, the first two wireless communication methods that would come to mind are Bluetooth and WiFi (which both run on 2.4GHz).
 
-So what is wrong with just using WiFi/Bluetooth? Well... nothing, depending on the range. Remember: One of our requirements is long range communication. 
+So what is wrong with just using WiFi/Bluetooth? Nothing, depending on the range. However, one of our requirements is long range communication. 
 
-Have you ever sat in your car outside, and try to start your music? You may relate to the frustration of realizing that your phone is still connected to the WiFi, so you angrily switch to cellular data because your WiFi sucks. But you are right outside your house! This is because WiFi has relatively short range, especially because the higher frequencies (2.4GHz/5GHz depending on what type of "router" you are using) have to pass through obstacles. See this image below that gives a better idea of what happens when these signals pass through walls:
+Have you ever sat in your car outside your house and tried to use your phone? You may relate to the frustration of realizing that your phone is still connected to the WiFi since you are still close to your house, however not close enough to maintain a quality connection. WiFi has relatively short range, especially because the higher frequencies (2.4GHz/5GHz depending on what type of "router" you are using) have to pass through obstacles. See this image below that gives a better idea of what happens when these signals pass through walls:
 
 ![wifi-bluetooth through walls](https://github.com/ImtiazAtBradley/VIP_Weather/blob/main/images/wifi-blu-rf-example.png)
 
-This is a bit of a dramatization, and I am not sure what the *exact* test that resulted in this image was, but you get the idea, the signal decays rapidly in a normal sized home. However, this is why we cannot use WiFi/Bluetooth. Higher frequencies just generally don't travel as far.
+This is a bit of a dramatization, the *exact* test that resulted in this image was is uncertain, but the idea is still present: the signal decays rapidly  based on distance in a normal sized home. This is why we cannot use WiFi/Bluetooth, higher frequencies generally don't travel very far, and definitely don't have the distance we need for this project.
 
 ### Don't Believe Me? Here's Some Math:
 
-There is an equation that can give us the power of a signal, given a distance, after a thing called "free-space-path-loss." Google it if you are curious. Regardless, it gives us the distance the signal can travel. Now, please keep in mind that this is an *extreme* simplification, and there should be a lot more that goes into calculating the *real* maximum distance calculations. I am aiming to show the difference in range, just by frequency.
+There is an equation that can give us the power of a signal, given a distance, after a thing called "free-space-path-loss." Google it if you are curious. Regardless, it gives us the distance the signal can travel. Keep in mind that this is an *extreme* simplification and there should be several more factors that go into calculating the *real* maximum distance calculations. For our purposes, we are simply aiming to show the difference in range, just by frequency.
 
-> Experts beware: Please don't eat me alive for this, it's for demonstrative purposes
+> Experts beware: Please don't eat us alive for this, it's for demonstrative purposes
 
 This Free Space Path Loss (FSPL) is represented by the formula:
 
@@ -618,7 +618,7 @@ $$
 
 Let's say our max path loss is something like: $20 - (-70) = 80$ (This is a very very rough estimation)
 
-So, let's figure out the distance for the two frequencies: LoRa's at `915Mhz` and WiFi/Bluetooth's at `2.4GHz` `(2400 MHz)`.
+We will determine the distance for the two frequencies: LoRa's at `915Mhz` and WiFi/Bluetooth's at `2.4GHz` `(2400 MHz)`.
 
 WiFi (2.4GHz):
 
@@ -642,58 +642,58 @@ There are also more things that make LoRa receive at longer distances:
 - Better receiver sensitivity
 - More resilient to interference
 
-Further more, the protocols that are built on top of WiFi and Bluetooth end up needing more power because of connection-based ideologies which require more transmission time, and therefore: more power. LoRa is just a physical layer, so we implement it with a connection-less protocol. (less transmission time) 
+Further more, the protocols that are built on top of WiFi and Bluetooth end up needing more power because of connection-based ideologies which require more transmission time, and therefore more power. LoRa is just a physical layer, so we implement it with a connection-less protocol. (less transmission time) 
 
-> This is random, but if you're at all interested, bluetooth actually provides a lower-power solution called BLE that is *very* useful in low-power and embedded applications.
+> This is random, but if you're interested, Bluetooth actually provides a lower-power solution called BLE that is *very* useful in low-power and embedded applications.
 
 For all these reasons, we chose LoRa as our radio communication protocol.
 
 ## Why Arduino Framework & C++?
 
-So, why did we choose to use the Arduino Framework, rather than a manufacturer SDK for developing the firmware that goes on the ESP32 microcontroller? Mainly, this comes down to the fact that this project is developed by mostly first and second year students. Working immediately with manufacturer specific SDKs, setting up tool sets, and digging through miles of documentation are not beginner-friendly tasks. I wanted this project to be beginner-friendly for those who want to work on it, so, therein lies the necessity for the Arduino Framework. 
+Why did we choose to use the Arduino Framework rather than a manufacturer SDK for developing the firmware that goes on the ESP32 microcontroller? Mainly, this comes down to the fact that this project is developed by mostly first and second year university students. Working immediately with manufacturer specific SDKs, setting up tool sets, and digging through miles of documentation are not beginner-friendly tasks. This project is designed to be beginner-friendly for those who want to work on it which therein lies the necessity for the Arduino Framework. 
 
-With that being said, we are using a VSCode extension called PlatformIO, which gives a *mucH* better development experience, and allows easy loading of third-party source, whereas the Arduino IDE is notorious for being unfriendly to anyone who wants to write third-party C/C++ code to use in their project. PlatformIO also gives the user a better build process than the Arduino IDE does.
+With that being said, we are using a VSCode extension called PlatformIO which gives a *much* better development experience and allows easy loading of third-party source, whereas the Arduino IDE is notorious for being unfriendly to anyone who wants to write third-party C/C++ code to use in their project. PlatformIO also gives the user a better build process than the Arduino IDE does.
 
 ## Binary vs ASCII "Bradley-Cast" Protocol
 
-Note that there is documentation in both the README and the wiki describing the protocol that connects the two radios, one attached to the weather station, and another to the broker (usually running on the server hardware). These are **two separate** protocols:
+Note that there is documentation in both the README and the Wiki describing the protocol that connects the two radios, one being attached to the Weather Station, and the other to the broker (usually running on the server hardware). These are **two separate** protocols:
 
-- The README one is the one currently in use, and is ASCII-based (Uses human-readable text)
-- The wiki one is the protocol that is *proposed* but not currently in use, and uses a binary protocol with no human-readable text
+- The README one is the one currently in use and is ASCII-based (Uses human-readable text)
+- The wiki one is the protocol that is *proposed* but not currently in use, it uses a binary protocol with no human-readable text
 
-The advantage of an ASCII protocol is ease-of-use, and human readability. However, ASCII protocols typically take more data to transmit the same information in comparison to a binary protocol
+The advantage of an ASCII protocol is ease-of-use and human readability. However, ASCII protocols typically take more data to transmit the same information in comparison to a binary protocol.
 
-As I said, binary protocols typically take less units of data to transmit the same information as a text-based protocol. Binary protocols can also be "easier" to parse. I'll explain below:
+Binary protocols typically take less units of data to transmit the same information as a text-based protocol. Binary protocols can also be "easier" to parse.
 
-For instance, what if we want to transmit the number `1345.67`? 
+For instance, say we want to transmit the number `1345.67`.
 
 - A text-based protocol would encode this number as: "1345.67" (0x31 0x33 0x34 0x35 0x2E 0x36 as raw data)
 - A binary-based protocol would encode this as a single-precision floating point number: (0x44 0xA8 0x35 0x71)
 
-The binary-based protocol transmits the same information, but in 4 bytes rather than 6 bytes.
+The binary-based protocol transmits the same information but in 4 bytes rather than 6 bytes.
 
 As for binary protocols being easier to parse:
 
 Let's say we want to transmit the number `55341.78`:
 
-- A text-based protocol would encode this number as: "55341.78" (0x35 0x35 0x33 0x34 0x31 0x2E 0x37 0x38) as raw data.
+- A text-based protocol would encode this number: "55341.78" (0x35 0x35 0x33 0x34 0x31 0x2E 0x37 0x38) as raw data.
 - A binary-based protocol would encode this as a single-precision floating point number: (0x47 0x58 0x2D 0xC8) as raw data.
 
-Notice how the binary protocol is still 4 bytes, while the ASCII protocol encodes that number as 8 bytes which changed from the last example? This makes decoding ASCII protocols harder in some fashions than binary ones. This variability of data length typically means adding delimiters too, increasing the overhead for bandwidth for the same information.
+Notice how the binary protocol is still 4 bytes, while the ASCII protocol now encodes that number as 8 bytes, changing from the previous example. This makes decoding ASCII protocols harder in some fashions than binary ones. This variability of data length typically means adding delimiters too, increasing the overhead for bandwidth for the same information.
 
-### If Binary is Better, why are we not Using it?
+### If Binary is better, why are we not using it?
 
-It was just an ordering error. I even have a prototype library for encoding/decoding weather station messages, but the radios we bought ([RYLR896](https://reyax.com/products/rylr896/)) only support an AT command interface. As a consequence, we can only transmit data in ASCII format, therefore, we use the ASCII protocol.
+It was simply an ordering error. We have a prototype library for encoding/decoding Weather Station messages, but the radios we bought ([RYLR896](https://reyax.com/products/rylr896/)) only support an AT command interface. As a consequence, we can only transmit data in ASCII format, therefore, we use the ASCII protocol.
 
 **AT Commands?**
 
 "AT Commands" is more of a telecom thing, but devices using them support a text-based protocol for interfacing. (Configuration, sending data, etc)
 
-> Experts: Yes, I know this is a perversion of what an "AT Command" means, especially in IoT or Networking spaces, but this is good enough context for the novice reader.
+> Experts: We know this is a perversion of what an "AT Command" means, especially in IoT or Networking spaces, but this is good enough context for the novice reader.
 
 # Embedded Software
 
-In this section, I'll aim to go into detail about the BU Weather Station's embedded firmware, written in C/C++ using the Arduino Framework. 
+In this section, we go into detail about the BU Weather Station's embedded firmware, written in C/C++ using the Arduino Framework. 
 
 **Expected Pinout**
 
@@ -733,7 +733,7 @@ ws_init() {
 }
 ```
 
-If the weather station fails to boot, it will perform an error blink cycle 3 times, then attempt to re-boot. This can be seen by this portion of the main firmware:
+If the weather station fails to boot, it will perform an error blink cycle 3 times, and will then attempt to re-boot. This can be seen by this portion of the main firmware:
 
 ```cpp
 while (!ws_init()) {
@@ -749,7 +749,7 @@ while (!ws_init()) {
 
 **Looping / Main Task**
 
-After this, the firmware reads all of the sensor data, and packs it into a data structure:
+After this, the firmware reads all of the sensor data and packs it into a data structure:
 
 ```cpp
 temp_c = ws_get_temperature();
@@ -765,9 +765,9 @@ wd.pres_kpa = pres_kpa;
 wd.isSunny = isSunny;
 ```
 
-Note that the weather station will blink once every 15 seconds to indicate the weather station is operating normally.
+Note that the Weather Station will blink once every 15 seconds to indicate the weather station is operating normally.
 
-The weather station then checks if it is time to transmit. And if it is, it transmits the data over the RYLR896 radio:
+The Weather Station then checks if it's time to transmit. If so, it transmits the data over the RYLR896 radio:
 
 ```cpp
 if (millis() - lastTransmit > TX_INTERVAL_MS) {
@@ -791,13 +791,13 @@ if (millis() - lastTransmit > TX_INTERVAL_MS) {
 
 And then it goes back and does the loop over again.
 
-And that's really all of what the firmware does, I would highly recommend going through the source code to learn more about the firmware.
+And that's really all of what the firmware does. We highly recommend going through the source code to learn more about the firmware.
 
 # Broker
 
-The "broker" plays the role of the middle man between the BU Weather Station hardware, and the weather station server software. The broker is capable of communicating with a connected RYLR896 radio, and receiving packets from the weather station containing the environment data it has measured.
+The "broker" plays the role of the middle man between the BU Weather Station hardware and the Weather Station server software. The broker is capable of communicating with a connected RYLR896 radio and receiving packets from the Weather Station containing the environment data it has measured.
 
-The broker is written in C++,  and is expected to be ran on a system with `hiredis` installed for redis db communication, and is POSIX compliant (`termios` for the serial communication to the radio). Instructions for installing the hiredis library are out-of-scope for this document, and should be located somewhere else in the weather station docs. 
+The broker is written in C++, is expected to be ran on a system with `hiredis` installed for redis db communication, and is POSIX compliant (`termios` for the serial communication to the radio). Instructions for installing the hiredis library are out-of-scope for this document, and should be located somewhere else in the Weather Station docs. 
 
 **The main file**
 
@@ -901,7 +901,7 @@ Most of the functionality for the broker itself is located in its respective `br
 - `MessageParse` -> Is capable of taking raw string data that is received from the weather station and turning it into structured data.
 - `BrokerDatabase` -> Which is a class that contains the interface from the broker to the redis database that the broker posts data too.
 
-The `Broker` depends on the two other classes that I mentioned. Kind of like this: 
+The `Broker` depends on the two other classes previously mentioned. Kind of like this: 
 
 > Note that: in UML class diagrams, the arrow of dependency goes *toward* the class that is depended upon
 
@@ -939,7 +939,7 @@ The file `Constants.h` contains editable constants, like versioning information.
 
 **Terminal Configuration**
 
-I think that it's important to point out this function that sets up the terminal:
+It is important to point out this function that sets up the terminal:
 ```cpp
 bool
 Broker::setupSerialPort()
@@ -986,9 +986,9 @@ Broker::setupSerialPort()
 }
 ```
 
-This is a great starting point for setting up a serial port on a device implementing a `termios` interface in "raw" mode. This took me a hot minute to get right, and I hope this helps someone out in the future. 
+This is a great starting point for setting up a serial port on a device implementing a `termios` interface in "raw" mode. This took a lot of time to get right and we hope this is helpful.
 
-For those that don't know what's going on: this funtion is setting up a big data structure with a bunch of bit flags that is going to configure how the serial port connected to the radio behaves. It is us telling the system how we want to 'talk' to the radio. For more information, this is a phenominal resource I found:
+For those that don't understand: this function is setting up a big data structure with a bunch of bit flags that configure how the serial port connected to the radio behaves. It is us telling the system how we want to 'talk' to the radio. For more information, this is a phenominal resource:
 
 - [Serial Programming Guide for POSIX Operating Systems](https://www.msweet.org/serial/serial.html)
 - [PDF Version](https://www.ing.iac.es/~docs/external/serial/serial.pdf)
@@ -997,17 +997,17 @@ Also: **PLEASE CONSULT YOUR SYSTEMS BUILT-IN `man` PAGE** for termios. [here](ht
 
 **Further Information**
 
-I would recommend looking through the source code if you have more questions. As of writing this, there are not a whole lot of comments, but there are plenty of debugging statements for you to use. 
+We recommend looking through the source code if you have more questions. As of writing this, there are not many comments, but there are plenty of debugging statements to use. 
 
 # API
 
-The API is a Node.js server running on an exposed server so that people can access the data from the weather station. Without the API, the data would just be stuck on some server somewhere, impossible to access by anyone outside of the administrator(s) of the server. 
+The API is a Node.js server running on an exposed server so people can access the data from the Weather Station. Without the API, the data would just be stuck on some server somewhere, impossible to access by anyone outside of the administrator(s) of the server. 
 
-The API gives anyone with access to the weather station server over the network the ability to query data from the server in the JSON format. 
+The API gives anyone with access to the Weather Station server the ability to query data over the network from the server in the JSON format. 
 
-**Node.js?** See the section explaining this technology above, but in short, Node.js is a javascript runtime commonly used for writing APIs and back-end servers. We are also using a package called *express.js* which provides all of the HTTP server functionality needed to actually allow other computers to make connections to the Node.js program. 
+**Node.js?** See the section explaining this technology above. A brief description: Node.js is a javascript runtime commonly used for writing APIs and back-end servers. We are also using a package called *express.js* which provides all of the HTTP server functionality needed to actually allow other computers to make connections to the Node.js program. 
 
-Put simply, your computer makes a HTTP GET request to the API, running on a server over an IP network. The server responds with a file containing JSON data. A little something like this:
+Put simply, your computer makes a HTTP GET request to the API running on a server over an IP network. The server responds with a file containing JSON data. A little something like this:
 
 ```mermaid
 sequenceDiagram
@@ -1074,7 +1074,7 @@ app.listen(port, () => {
 })
 ```
 
-The above code does something a little like this: 
+The code above does something a little like this: 
 ```mermaid
 flowchart TD
     a([Start]) --> b[Include redis and express packages]
@@ -1105,17 +1105,17 @@ TODO: PUT JSON HERE
 
 # Web Client
 
-The web client is a website that was written by our group to demonstrate the capabilities of the weather station. It was written in Typescript using the Next.js framework for website design. There should be instructions for running this website elsewhere in the documentation. 
+The web client is a website written by us to demonstrate the capabilities of the Weather Station. It was written in Typescript using the Next.js framework for website design. There should be instructions for running this website elsewhere in the documentation. 
 
-This is the web client currently accessible to those on the Bradley University network, and how most students will be interracting with this project.
+This is the web client currently accessible to those on the Bradley University network and how most students will be interacting with this project.
 
-Because this web client was just an example for *what* an end-user could do, I'll leave it up to you to do the research into the source code and Next.js documentation to fully understand what is going on there. 
+Because this web client was just an example for *what* an end-user could do, it is left to the reader to do the research into the source code and Next.js documentation to fully understand what is going on there. 
 
 Here is a screenshot of the website:
 
 ![BU Weather Station Example Website](./weather-station-website.png)
 
-Note the graphs' x unit is technically in "Previous Samples" so the bigger the number, the higher the number of samples ago that data was logged.
+Note the x unit on the graph is technically in "Previous Samples" so, the bigger the number, the higher the number of samples ago that data was logged.
 
 **Useful Documentation:**
 
@@ -1129,3 +1129,4 @@ TODO: COMPLETE USER MANUAL
 
 ---
 >***Last  revision:** Jacob Simeone (jsimeone0105@gmail.com), 2024-08-20*
+>***Other last revision:** Kyle King (kaking2@mail.bradley.edu), 2024-08-24*
