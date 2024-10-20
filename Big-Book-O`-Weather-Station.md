@@ -541,6 +541,9 @@ Split this and the previous 2 sections into:
 
 ## Electrical Schematics
 
+![image](https://github.com/user-attachments/assets/8f966e37-49ef-4821-bbd7-166585e46bf3)
+
+
 ## Software Bring-Up
 
 # Technical Overview
