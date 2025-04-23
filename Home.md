@@ -1,3 +1,6 @@
+> **DOCUMENTATION HAS MOVED** 
+> You can find the new documentation at: [litemage.github.io/vip-weather-docs](https://litemage.github.io/vip-weather-docs/)
+
 # Welcome to the VIP_Weather wiki! 🌧️ 🌦️ 
 
 This wiki aims to showcase technologies used in the weather station, document the weather station, and log the path of development we've had so far. 
